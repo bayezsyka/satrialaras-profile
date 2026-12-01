@@ -1,0 +1,822 @@
+{
+    "pengaturan": {
+        "semboyan": "Merawat tradisi, menghidupkan tuntunan.",
+        "alamat": "Jalan Projosumarto II Nomor 1, Desa Bengle, Kecamatan Talang, Kabupaten Tegal",
+        "desa": "Desa Bengle",
+        "kecamatan": "Kecamatan Talang",
+        "kabupaten": "Kabupaten Tegal",
+        "narahubung": "Bagus",
+        "nomor_whatsapp": "6285865276260",
+        "tampilan_whatsapp": "0858-6527-6260",
+        "email": "putrasatrialaras@gmail.com",
+        "instagram": "@haryosusilo",
+        "tautan_instagram": "https://www.instagram.com/haryosusilo",
+        "twitter": "@haryosusilo",
+        "tautan_twitter": "https://x.com/haryosusilo",
+        "facebook": "Ki Haryo Enthus Susmono",
+        "tautan_facebook": null,
+        "keperluan": [
+            "Undangan pementasan",
+            "Kerja sama budaya",
+            "Edukasi sekolah/kampus",
+            "Dokumentasi",
+            "Media dan liputan",
+            "Riset kebudayaan"
+        ]
+    },
+    "halaman": [
+        {
+            "slug": "beranda",
+            "judul": "Merawat Wayang, Menghidupkan Tuntunan",
+            "pengantar": "Sanggar Putra Satria Laras menjaga tradisi pedalangan Tegal melalui pementasan, dakwah budaya, edukasi, dan karya digital yang dekat dengan lintas generasi.",
+            "bagian": [
+                {
+                    "judul": "Tentang Sanggar",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Sanggar Putra Satria Laras lahir sebagai ruang pengabdian budaya di Desa Bengle, tempat wayang dirawat sebagai seni, tuntunan, dan warisan yang terus ditumbuhkan."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Peran Sanggar",
+                    "jenis": "entri",
+                    "entri": [
+                        {
+                            "judul": "Pelestarian Budaya",
+                            "teks": "Sanggar menjadi ruang belajar, produksi, dan perlindungan wayang agar tetap hidup dalam keseharian masyarakat."
+                        },
+                        {
+                            "judul": "Dakwah yang Membumi",
+                            "teks": "Wayang dipakai sebagai medium tuntunan yang santun, dekat, dan mudah diterima oleh lintas usia."
+                        },
+                        {
+                            "judul": "Inovasi Pementasan",
+                            "teks": "Tradisi dipertemukan dengan humor, kritik sosial, musik baru, dan format digital tanpa kehilangan marwah."
+                        },
+                        {
+                            "judul": "Edukasi Generasi Muda",
+                            "teks": "Regenerasi dibangun lewat pelatihan, kunjungan, riset, serta pengenalan tokoh dan lakon yang relevan dengan zaman."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Jejak Sanggar",
+                    "jenis": "entri",
+                    "entri": [
+                        {
+                            "judul": "Laras Abu Nawas",
+                            "teks": "Warna penalaan yang menjembatani gamelan dan sholawat."
+                        },
+                        {
+                            "judul": "The Walisongo",
+                            "teks": "Dokumenter wayang untuk Museum Aga Khan, Toronto, Kanada."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "slug": "tentang",
+            "judul": "Tentang Sanggar",
+            "pengantar": "Sanggar Putra Satria Laras lahir sebagai ruang pengabdian budaya di Desa Bengle, tempat wayang dirawat sebagai seni, tuntunan, dan warisan yang terus ditumbuhkan.",
+            "bagian": [
+                {
+                    "judul": "Sejarah Sanggar",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Sanggar Putra Satria Laras berpusat di Jalan Projosumarto II Nomor 1, Desa Bengle, Kecamatan Talang, Kabupaten Tegal."
+                        },
+                        {
+                            "teks": "Sanggar ini berdiri sebagai bentuk pengabdian budaya sekaligus amal jariyah bagi almarhum Ki Enthus Susmono, dengan keyakinan bahwa wayang bukan hanya tontonan, tetapi juga tuntunan."
+                        },
+                        {
+                            "teks": "Di dalamnya, kegiatan pelestarian tidak berhenti pada panggung. Sanggar juga menjadi ruang pembelajaran, produksi, dokumentasi, dan percakapan kebudayaan yang relevan dengan persoalan masyarakat hari ini."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Amal jariyah dan pengabdian budaya",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Sanggar dibangun dengan kesadaran bahwa warisan kebudayaan tidak cukup dikenang. Ia harus dipelihara, dimainkan, diajarkan, dan diperjuangkan agar terus memberi manfaat. Karena itu, setiap pementasan, latihan, dan karya digital diposisikan sebagai bentuk pengabdian yang menghadirkan nilai bagi masyarakat."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Peran Sanggar",
+                    "jenis": "daftar",
+                    "entri": [
+                        {
+                            "teks": "Produksi wayang dan pengembangan lakon"
+                        },
+                        {
+                            "teks": "Pelatihan dan pembelajaran dasar pedalangan"
+                        },
+                        {
+                            "teks": "Pementasan budaya untuk ruang publik dan keagamaan"
+                        },
+                        {
+                            "teks": "Rumah Wayang 2 sebagai ruang edukasi dan dialog budaya"
+                        },
+                        {
+                            "teks": "Perlindungan, pendokumentasian, dan pelestarian wayang"
+                        }
+                    ]
+                },
+                {
+                    "judul": "Perjalanan Sanggar",
+                    "jenis": "linimasa",
+                    "entri": [
+                        {
+                            "waktu": "Masa pandemi",
+                            "judul": "Peresmian sederhana dan pijakan awal",
+                            "teks": "Sanggar mulai diteguhkan secara sederhana sebagai rumah budaya yang membuka jalan bagi pemulihan aktivitas seni di tengah keterbatasan."
+                        },
+                        {
+                            "waktu": "Tahap penguatan",
+                            "judul": "Wayang Santri menjadi identitas utama",
+                            "teks": "Format pementasan yang memadukan dakwah Islam, humor, kritik sosial, dan kearifan lokal dikuatkan sebagai wajah sanggar."
+                        },
+                        {
+                            "waktu": "Tahap produksi",
+                            "judul": "Produksi dan edukasi budaya",
+                            "teks": "Program pelatihan, kunjungan budaya, dokumentasi pementasan, dan kerja sama pengetahuan mulai dibangun lebih terstruktur."
+                        },
+                        {
+                            "waktu": "Tahap diplomasi",
+                            "judul": "Kolaborasi dokumenter The Walisongo",
+                            "teks": "Sanggar terlibat dalam dokumenter wayang The Walisongo untuk Museum Aga Khan, Toronto, Kanada, sebagai jembatan diplomasi budaya."
+                        },
+                        {
+                            "waktu": "Arah kebijakan",
+                            "judul": "Desa Bangga Budaya",
+                            "teks": "Penguatan peran budaya lokal diarahkan untuk mendukung ekosistem seni desa, partisipasi masyarakat, dan keberlanjutan seniman."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Muruah Sanggar",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Muruah Sanggar Putra Satria Laras bertumpu pada kesetiaan terhadap nilai, bukan pada kemegahan permukaan. Sanggar menjaga cara pandang bahwa kesenian harus tetap beradab, berpihak pada masyarakat, dan mampu berbicara dengan zaman tanpa kehilangan akar. Dari panggung kecil hingga forum kebudayaan, marwah itu dirawat melalui disiplin berkarya, kesantunan bertutur, dan keberanian membaca kenyataan sosial."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "slug": "ki-haryo",
+            "judul": "Ki Haryo Susilo Enthus Susmono",
+            "pengantar": "Dalang Wayang Santri, pelestari budaya, pemikir pementasan, dan Ketua Dewan Kebudayaan Daerah Kabupaten Tegal periode 2025-2030.",
+            "bagian": [
+                {
+                    "judul": "Perjalanan Pedalangan",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Perjalanan Ki Haryo Susilo Enthus Susmono bersentuhan dengan dunia pedalangan sejak masa kecil. Lingkungan keluarga menanamkan kedekatan dengan wayang, tetapi jalannya tidak dibangun secara tergesa-gesa."
+                        },
+                        {
+                            "teks": "Dalam satu fase, ia sempat berjarak dari panggung. Pengalaman itu justru mempertemukannya dengan disiplin lain seperti teater dan perkusi, yang kelak memperkaya sensitivitas artistiknya terhadap ritme, humor, dan komunikasi dengan penonton."
+                        },
+                        {
+                            "teks": "Setelah wafatnya Ki Enthus Susmono, Ki Haryo kembali menapaki dunia pedalangan dengan lebih sadar. Ia menemukan identitas pementasannya melalui Wayang Santri, sebuah format yang humanis, egaliter, dan terbuka terhadap dialog dengan masyarakat."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Jejak Perjalanan",
+                    "jenis": "linimasa",
+                    "entri": [
+                        {
+                            "waktu": "Masa kecil",
+                            "judul": "Bersinggungan dengan pedalangan",
+                            "teks": "Tradisi wayang hadir bukan sebagai wacana jauh, tetapi sebagai pengalaman hidup yang akrab sejak dini."
+                        },
+                        {
+                            "waktu": "Fase jeda",
+                            "judul": "Sempat vakum dari panggung",
+                            "teks": "Jarak dari pedalangan memberi ruang untuk melihat kebudayaan secara lebih luas dan matang."
+                        },
+                        {
+                            "waktu": "Fase pembelajaran",
+                            "judul": "Belajar dari teater dan perkusi",
+                            "teks": "Kepekaan dramatik, tempo, dan kedekatan dengan penonton dibentuk lewat pengalaman artistik lintas medium."
+                        },
+                        {
+                            "waktu": "Fase kembali",
+                            "judul": "Kembali ke pedalangan setelah wafat Ki Enthus Susmono",
+                            "teks": "Panggung ditempuh lagi sebagai jalan pengabdian budaya yang tenang, berimbang, dan bertanggung jawab."
+                        },
+                        {
+                            "waktu": "Kini",
+                            "judul": "Menemukan identitas lewat Wayang Santri",
+                            "teks": "Ki Haryo menguatkan format pementasan yang membaurkan nilai agama, kritik sosial, dan humor dengan pendekatan yang membumi."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Gaya Pementasan",
+                    "jenis": "daftar",
+                    "entri": [
+                        {
+                            "teks": "Egaliter dalam berinteraksi dengan penonton"
+                        },
+                        {
+                            "teks": "Humoris tanpa kehilangan bobot pesan"
+                        },
+                        {
+                            "teks": "Solutif dalam membaca persoalan sosial"
+                        },
+                        {
+                            "teks": "Dekat dengan masyarakat dan bahasa keseharian"
+                        },
+                        {
+                            "teks": "Menyentuh isu sosial, agama, budaya, dan kehidupan sehari-hari"
+                        }
+                    ]
+                },
+                {
+                    "judul": "Peran Kebudayaan",
+                    "jenis": "daftar",
+                    "entri": [
+                        {
+                            "teks": "Ketua Dewan Kebudayaan Daerah Kabupaten Tegal periode 2025-2030"
+                        },
+                        {
+                            "teks": "Penggerak gagasan Desa Bangga Budaya"
+                        },
+                        {
+                            "teks": "Pendorong kesejahteraan seniman lokal dan ekosistem seni desa"
+                        },
+                        {
+                            "teks": "Pendukung edukasi karawitan, pedalangan, dan regenerasi budaya"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "slug": "wayang-santri",
+            "judul": "Wayang Santri: Tontonan yang Menjadi Tuntunan",
+            "pengantar": "Wayang Santri memadukan wayang, dakwah Islam, humor, kritik sosial, dan kearifan lokal untuk menghadirkan pementasan yang akrab dengan masyarakat.",
+            "bagian": [
+                {
+                    "judul": "Gagasan Pementasan",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Bagi Sanggar Putra Satria Laras, Wayang Santri bukan sekadar format pertunjukan baru. Ia adalah cara membaca zaman tanpa memutus hubungan dengan tradisi."
+                        },
+                        {
+                            "teks": "Pementasan ini menghadirkan dakwah yang cair, egaliter, lucu, dan solutif. Isu sosial, keagamaan, dan persoalan masyarakat kontemporer dibawa ke panggung dengan bahasa yang dekat, sehingga pesan tidak berhenti sebagai tontonan, melainkan bergerak menjadi tuntunan."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Lupit dan Slenteng",
+                    "jenis": "entri",
+                    "entri": [
+                        {
+                            "judul": "Lupit",
+                            "teks": "Lupit menghadirkan sisi tuntunan yang tenang. Ia memosisikan kebijaksanaan sebagai jalan untuk memecahkan persoalan tanpa meninggalkan adab.",
+                            "butir": [
+                                "Melambangkan kelembutan",
+                                "Bijaksana dan matang",
+                                "Mewakili watak santri yang teduh",
+                                "Sopan dan mengayomi"
+                            ]
+                        },
+                        {
+                            "judul": "Slenteng",
+                            "teks": "Slenteng membawa energi kritik, spontanitas, dan kelincahan. Wataknya menunjukkan bahwa perbedaan bisa menjadi jalan saling menyempurnakan.",
+                            "butir": [
+                                "Cerdas dan tangkas membaca situasi",
+                                "Ceplas-ceplos dan terus terang",
+                                "Kritis terhadap kenyataan",
+                                "Menjadi pasangan dialektis bagi Lupit"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "judul": "Laras Abu Nawas",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Laras Abu Nawas adalah inovasi penalaan gamelan dengan nuansa Timur Tengah agar selaras dengan sholawat. Ia mempertemukan warna Jawa dan identitas Islam secara musikal, menjadikan pertunjukan Wayang Santri memiliki atmosfer yang khas."
+                        }
+                    ]
+                },
+                {
+                    "judul": "Instrumen",
+                    "jenis": "entri",
+                    "entri": [
+                        {
+                            "judul": "Gamelan Jawa",
+                            "butir": [
+                                "Demung",
+                                "Saron",
+                                "Bonang",
+                                "Gong",
+                                "Ketuk"
+                            ]
+                        },
+                        {
+                            "judul": "Identitas Islam",
+                            "butir": [
+                                "Bedug",
+                                "Rebana"
+                            ]
+                        },
+                        {
+                            "judul": "Ritmis",
+                            "butir": [
+                                "Kendang Jaipong"
+                            ]
+                        },
+                        {
+                            "judul": "Modern",
+                            "butir": [
+                                "Alat musik elektrik"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "judul": "Lakon",
+                    "jenis": "daftar",
+                    "entri": [
+                        {
+                            "teks": "Murid Murtad"
+                        },
+                        {
+                            "teks": "Belangtuton"
+                        },
+                        {
+                            "teks": "Santri Suci"
+                        },
+                        {
+                            "teks": "Lupit Ngaji"
+                        },
+                        {
+                            "teks": "Lupit Kembar"
+                        },
+                        {
+                            "teks": "Bedug Asmara"
+                        }
+                    ]
+                },
+                {
+                    "judul": "Wayang Tokoh Viral",
+                    "jenis": "narasi",
+                    "entri": [
+                        {
+                            "teks": "Wayang Tokoh Viral dikembangkan sebagai inovasi agar wayang tetap terhubung dengan percakapan generasi muda. Figur publik, atlet, musisi, selebritas, dan tokoh yang akrab di ruang digital diolah menjadi medium pembacaan zaman, bukan sekadar sensasi."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "slug": "layanan",
+            "judul": "Ragam pementasan, edukasi, dan kolaborasi budaya.",
+            "pengantar": null,
+            "bagian": []
+        },
+        {
+            "slug": "jadwal",
+            "judul": "Agenda Pementasan",
+            "pengantar": null,
+            "bagian": []
+        },
+        {
+            "slug": "galeri",
+            "judul": "Galeri",
+            "pengantar": null,
+            "bagian": []
+        },
+        {
+            "slug": "video",
+            "judul": "Sinema dan Video",
+            "pengantar": null,
+            "bagian": []
+        },
+        {
+            "slug": "wawasan",
+            "judul": "Wawasan Budaya",
+            "pengantar": null,
+            "bagian": []
+        },
+        {
+            "slug": "kontak",
+            "judul": "Hubungi Sanggar",
+            "pengantar": null,
+            "bagian": []
+        }
+    ],
+    "konten": [
+        {
+            "jenis": "layanan",
+            "slug": "wayang-santri",
+            "judul": "Wayang Santri",
+            "ringkasan": "Pementasan unggulan yang memadukan wayang, dakwah Islam, humor, dan kritik sosial.",
+            "isi": "Wayang Santri menghadirkan panggung yang dekat dengan masyarakat, egaliter, dan komunikatif. Format ini cocok untuk ruang-ruang publik yang membutuhkan hiburan berisi, dakwah yang membumi, serta pertunjukan budaya yang relevan dengan kehidupan sehari-hari.",
+            "cocok_untuk": [
+                "Maulid",
+                "Haul",
+                "Pengajian akbar",
+                "Festival budaya",
+                "Kegiatan desa",
+                "Kegiatan sekolah"
+            ],
+            "keunggulan": [
+                "Tokoh Lupit dan Slenteng",
+                "Nuansa Laras Abu Nawas",
+                "Humor, kritik sosial, dan tuntunan"
+            ],
+            "kebutuhan": [
+                "Ruang pentas yang representatif",
+                "Koordinasi durasi dan susunan acara",
+                "Kebutuhan audio dasar sesuai skala acara"
+            ],
+            "ajakan": "Tanyakan layanan ini",
+            "status": "terbit",
+            "urutan": 0
+        },
+        {
+            "jenis": "layanan",
+            "slug": "wayang-kulit",
+            "judul": "Wayang Kulit",
+            "ringkasan": "Pagelaran wayang kulit untuk ruang tradisi, seremoni adat, dan agenda budaya formal.",
+            "isi": "Wayang Kulit disiapkan untuk kegiatan yang menuntut keluhuran pakem, kedalaman lakon, dan nuansa pertunjukan tradisi yang kuat. Format ini tetap terbuka untuk penyesuaian konteks acara tanpa melepaskan marwah pedalangan.",
+            "cocok_untuk": [
+                "Pagelaran tradisi",
+                "Bersih desa",
+                "Acara budaya"
+            ],
+            "keunggulan": [
+                "Nuansa tradisi yang kuat",
+                "Fleksibel untuk seremoni desa",
+                "Repertoar lakon yang dapat disesuaikan"
+            ],
+            "kebutuhan": [
+                "Koordinasi panggung dan kelir",
+                "Susunan acara yang jelas",
+                "Kesiapan area penonton dan teknis pendukung"
+            ],
+            "ajakan": "Bahas pagelaran wayang kulit",
+            "status": "terbit",
+            "urutan": 1
+        },
+        {
+            "jenis": "layanan",
+            "slug": "wayang-golek-cepak-pasundan",
+            "judul": "Wayang Golek Cepak Pasundan",
+            "ringkasan": "Pertunjukan khas pesisiran dengan daya tarik visual yang kuat untuk festival dan edukasi.",
+            "isi": "Wayang Golek Cepak Pasundan memberi warna khas dalam sajian pertunjukan, terutama untuk program budaya yang ingin menghadirkan ragam bentuk wayang dan dialog antardaerah.",
+            "cocok_untuk": [
+                "Pertunjukan khas pesisiran",
+                "Edukasi budaya",
+                "Festival"
+            ],
+            "keunggulan": [
+                "Visual tokoh yang kuat",
+                "Menambah ragam pengalaman budaya",
+                "Mudah dipadukan dengan sesi edukasi"
+            ],
+            "kebutuhan": [
+                "Area pertunjukan yang intim atau festival",
+                "Kebutuhan audio sesuai skala lokasi",
+                "Koordinasi tema kegiatan"
+            ],
+            "ajakan": "Bahas wayang golek cepak",
+            "status": "terbit",
+            "urutan": 2
+        },
+        {
+            "jenis": "layanan",
+            "slug": "ngaji-budaya",
+            "judul": "Ngaji Budaya",
+            "ringkasan": "Format dakwah budaya yang lebih intim untuk masjid, musala, pesantren, dan majelis.",
+            "isi": "Ngaji Budaya menggabungkan obrolan nilai, kisah, dan penghayatan budaya dalam suasana yang lebih dekat. Cocok untuk acara keagamaan yang membutuhkan pendekatan hangat, reflektif, dan tetap komunikatif.",
+            "cocok_untuk": [
+                "Masjid",
+                "Musala",
+                "Pesantren",
+                "Majelis",
+                "Acara keagamaan intim"
+            ],
+            "keunggulan": [
+                "Format fleksibel dan akrab",
+                "Kuat pada penyampaian nilai",
+                "Mudah disesuaikan dengan tema kegiatan"
+            ],
+            "kebutuhan": [
+                "Ruang duduk yang nyaman",
+                "Sistem suara sederhana",
+                "Tema atau kebutuhan jamaah sejak awal"
+            ],
+            "ajakan": "Diskusikan Ngaji Budaya",
+            "status": "terbit",
+            "urutan": 3
+        },
+        {
+            "jenis": "layanan",
+            "slug": "sinema-wayang-santri",
+            "judul": "Sinema Wayang Santri",
+            "ringkasan": "Produksi karya digital berbasis wayang untuk kampanye budaya dan publikasi daring.",
+            "isi": "Sinema Wayang Santri mengolah bahasa pertunjukan menjadi format video yang lebih ringkas dan mudah dibagikan. Cocok untuk lembaga, komunitas, atau program budaya yang membutuhkan konten audiovisual bernilai.",
+            "cocok_untuk": [
+                "Konten digital",
+                "Kampanye budaya",
+                "Peringatan hari besar",
+                "Publikasi daring"
+            ],
+            "keunggulan": [
+                "Lebih mudah menjangkau generasi muda",
+                "Format fleksibel untuk kanal digital",
+                "Dapat disesuaikan dengan tema kampanye"
+            ],
+            "kebutuhan": [
+                "Arahan tujuan produksi",
+                "Kesepakatan format dan durasi",
+                "Koordinasi jadwal pengambilan gambar"
+            ],
+            "ajakan": "Bahas produksi sinema",
+            "status": "terbit",
+            "urutan": 4
+        },
+        {
+            "jenis": "layanan",
+            "slug": "edukasi-kunjungan-budaya",
+            "judul": "Edukasi & Kunjungan Budaya",
+            "ringkasan": "Program kunjungan, pengenalan wayang, dan dialog budaya untuk sekolah, kampus, dan komunitas.",
+            "isi": "Program edukasi dirancang untuk mempertemukan peserta dengan wayang sebagai pengetahuan hidup. Materi dapat mencakup pengenalan tokoh, lakon, musik, filosofi pementasan, hingga diskusi tentang regenerasi budaya.",
+            "cocok_untuk": [
+                "Sekolah",
+                "Kampus",
+                "Komunitas",
+                "Peneliti",
+                "Lembaga budaya"
+            ],
+            "keunggulan": [
+                "Materi dapat disesuaikan usia peserta",
+                "Bisa berupa kunjungan atau sesi khusus",
+                "Mendukung riset dan pembelajaran budaya"
+            ],
+            "kebutuhan": [
+                "Jumlah peserta dan rentang usia",
+                "Tujuan pembelajaran",
+                "Kebutuhan dokumentasi bila ada"
+            ],
+            "ajakan": "Rancang program edukasi",
+            "status": "terbit",
+            "urutan": 5
+        },
+        {
+            "jenis": "layanan",
+            "slug": "dokumentasi-kolaborasi-budaya",
+            "judul": "Dokumentasi & Kolaborasi Budaya",
+            "ringkasan": "Pendampingan dokumenter, arsip budaya, media, dan kerja sama institusi.",
+            "isi": "Sanggar terbuka untuk kerja sama dokumentasi, produksi video, pengarsipan kebudayaan, hingga proyek penelitian dan kolaborasi institusi yang membutuhkan perspektif artistik sekaligus kedekatan lapangan.",
+            "cocok_untuk": [
+                "Produksi video",
+                "Dokumenter",
+                "Arsip budaya",
+                "Media",
+                "Kerja sama institusi"
+            ],
+            "keunggulan": [
+                "Mendukung kebutuhan arsip dan narasi budaya",
+                "Terbuka untuk proyek lintas lembaga",
+                "Berangkat dari pengalaman dokumenter The Walisongo"
+            ],
+            "kebutuhan": [
+                "Ruang lingkup kerja sama",
+                "Linimasa kegiatan",
+                "Kebutuhan hasil akhir dan distribusi"
+            ],
+            "ajakan": "Bahas kolaborasi budaya",
+            "status": "terbit",
+            "urutan": 6
+        },
+        {
+            "jenis": "jadwal",
+            "judul": "Penutupan Cempaka Suro Fest 2022",
+            "tanggal": "2022-08-07",
+            "lokasi": "Lapangan Klisik Wisata Desa Cempaka",
+            "kategori": "Festival",
+            "format": "Wayang Santri",
+            "lakon": "Bedug Asmara",
+            "ringkasan": "Pementasan penutup festival desa yang menggabungkan suasana budaya rakyat dan dakwah yang membumi.",
+            "status": "terbit"
+        },
+        {
+            "jenis": "jadwal",
+            "judul": "Pagelaran Seni Jawa Tengah & Tirakatan Akhir Tahun",
+            "tanggal": "2024-12-20",
+            "lokasi": "Depan Sanggar Putra Satria Laras",
+            "kategori": "Festival",
+            "format": "Wayang Santri",
+            "lakon": "Santri Suci",
+            "ringkasan": "Pagelaran akhir tahun dengan nuansa tirakatan, kebersamaan warga, dan penguatan identitas budaya sanggar.",
+            "status": "terbit"
+        },
+        {
+            "jenis": "jadwal",
+            "judul": "Haflah Akhirussanah MADIN AWALIYAH AL-HUDA",
+            "tanggal": "2025-02-21",
+            "lokasi": "Kepatihan - Tersono",
+            "kategori": "Wayang Santri",
+            "format": "Wayang Santri",
+            "lakon": "Format tematik pendidikan",
+            "ringkasan": "Pentas untuk menutup tahun belajar madrasah dengan pendekatan edukatif, ringan, dan menyenangkan.",
+            "status": "terbit"
+        },
+        {
+            "jenis": "jadwal",
+            "judul": "Pementasan masyarakat Larangan",
+            "tanggal": "2025-09-10",
+            "lokasi": "Larangan, Brebes",
+            "kategori": "Wayang Santri",
+            "format": "Pementasan masyarakat",
+            "lakon": "Menyesuaikan kebutuhan acara",
+            "ringkasan": "Agenda masyarakat yang menghadirkan wayang sebagai ruang kebersamaan sekaligus tuntunan sosial.",
+            "status": "terbit"
+        },
+        {
+            "jenis": "jadwal",
+            "judul": "Maulid Nabi Muhammad SAW",
+            "tanggal": "2025-09-20",
+            "lokasi": "Masjid Al Bayan Sekar Jati, Pagerbarang, Tegal",
+            "kategori": "Ngaji Budaya",
+            "format": "Ngaji Budaya",
+            "lakon": "Format reflektif dan dakwah budaya",
+            "ringkasan": "Program maulid dengan pendekatan yang intim, religius, dan berpijak pada bahasa budaya masyarakat.",
+            "status": "terbit"
+        },
+        {
+            "jenis": "wawasan",
+            "slug": "wayang-sebagai-tontonan-dan-tuntunan",
+            "judul": "Wayang sebagai Tontonan dan Tuntunan",
+            "kategori": "Filsafat Budaya",
+            "ringkasan": "Wayang hidup ketika ia tidak hanya menghibur, tetapi juga memberi arah, bahasa nilai, dan ruang refleksi bagi masyarakat.",
+            "status": "terbit",
+            "urutan": 0
+        },
+        {
+            "jenis": "wawasan",
+            "slug": "lupit-dan-slenteng-dua-watak-yang-saling-menyempurnakan",
+            "judul": "Lupit dan Slenteng: Dua Watak yang Saling Menyempurnakan",
+            "kategori": "Tokoh Wayang",
+            "ringkasan": "Lupit dan Slenteng menunjukkan bahwa kelembutan dan kritik bukan lawan, melainkan dua watak yang bisa saling menguatkan dalam satu perjalanan moral.",
+            "status": "terbit",
+            "urutan": 1
+        },
+        {
+            "jenis": "wawasan",
+            "slug": "laras-abu-nawas-dan-warna-baru-musik-wayang-santri",
+            "judul": "Laras Abu Nawas dan Warna Baru Musik Wayang Santri",
+            "kategori": "Musik Pementasan",
+            "ringkasan": "Eksperimen penalaan ini membuka ruang temu antara rasa musikal Jawa dan nuansa Timur Tengah agar sholawat hadir lebih menyatu di panggung.",
+            "status": "terbit",
+            "urutan": 2
+        },
+        {
+            "jenis": "wawasan",
+            "slug": "desa-bangga-budaya-dan-masa-depan-kebudayaan-tegal",
+            "judul": "Desa Bangga Budaya dan Masa Depan Kebudayaan Tegal",
+            "kategori": "Kebijakan Budaya",
+            "ringkasan": "Penguatan budaya desa bukan slogan seremonial, melainkan ikhtiar membangun ekosistem seni yang berpihak pada masyarakat dan seniman lokal.",
+            "status": "terbit",
+            "urutan": 3
+        },
+        {
+            "jenis": "wawasan",
+            "slug": "wayang-tokoh-viral-cara-tradisi-membaca-zaman",
+            "judul": "Wayang Tokoh Viral: Cara Tradisi Membaca Zaman",
+            "kategori": "Inovasi",
+            "ringkasan": "Mengolah figur populer menjadi tokoh wayang adalah strategi agar tradisi tetap bercakap dengan generasi muda tanpa kehilangan martabatnya.",
+            "status": "terbit",
+            "urutan": 4
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Panggung Wayang Santri",
+            "kategori": "Pementasan",
+            "ringkasan": "Dokumentasi suasana pentas dengan kelir, gamelan, dan audiens.",
+            "status": "draf",
+            "urutan": 0
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Lupit dan Slenteng",
+            "kategori": "Tokoh Wayang",
+            "ringkasan": "Tokoh utama Wayang Santri yang mewakili kelembutan dan kritik yang saling melengkapi.",
+            "status": "draf",
+            "urutan": 1
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Ruang Sanggar Desa Bengle",
+            "kategori": "Sanggar",
+            "ringkasan": "Suasana rumah budaya, ruang latihan, dan pertemuan komunitas.",
+            "status": "draf",
+            "urutan": 2
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Kunjungan Belajar Budaya",
+            "kategori": "Edukasi",
+            "ringkasan": "Aktivitas pengenalan wayang, diskusi, dan regenerasi budaya.",
+            "status": "draf",
+            "urutan": 3
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Arsip Produksi The Walisongo",
+            "kategori": "Dokumentasi",
+            "ringkasan": "Dokumentasi kerja kolaboratif untuk produksi video dan arsip budaya.",
+            "status": "draf",
+            "urutan": 4
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Wayang Tokoh Viral",
+            "kategori": "Wayang Tokoh Viral",
+            "ringkasan": "Inovasi karakter yang membaca figur populer untuk dialog dengan generasi muda.",
+            "status": "draf",
+            "urutan": 5
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Gamelan dan Laras Abu Nawas",
+            "kategori": "Pementasan",
+            "ringkasan": "Detail perangkat musik yang membangun warna pentas Wayang Santri.",
+            "status": "draf",
+            "urutan": 6
+        },
+        {
+            "jenis": "galeri",
+            "judul": "Diskusi Desa Bangga Budaya",
+            "kategori": "Dokumentasi",
+            "ringkasan": "Percakapan budaya yang mempertemukan masyarakat, seniman, dan lembaga.",
+            "status": "draf",
+            "urutan": 7
+        },
+        {
+            "jenis": "video",
+            "judul": "Sinema Wayang Santri",
+            "kategori": "Sinema",
+            "ringkasan": "Cuplikan format digital yang memperluas jangkauan dakwah budaya melalui bahasa visual yang lebih ringkas.",
+            "status": "draf",
+            "urutan": 0
+        },
+        {
+            "jenis": "video",
+            "judul": "The Walisongo",
+            "kategori": "Dokumenter",
+            "ringkasan": "Jejak kolaborasi dokumenter wayang untuk Museum Aga Khan, Toronto, Kanada.",
+            "status": "draf",
+            "urutan": 1
+        },
+        {
+            "jenis": "video",
+            "judul": "Santri Suci",
+            "kategori": "Lakon",
+            "ringkasan": "Dokumentasi lakon yang menekankan dimensi tuntunan, kesucian niat, dan kedekatan sosial.",
+            "status": "draf",
+            "urutan": 2
+        },
+        {
+            "jenis": "video",
+            "judul": "Bedug Asmara",
+            "kategori": "Lakon",
+            "ringkasan": "Rekaman arsip salah satu lakon populer yang memadukan humor dan pesan moral.",
+            "status": "draf",
+            "urutan": 3
+        },
+        {
+            "jenis": "video",
+            "judul": "Lupit Ngaji",
+            "kategori": "Lakon",
+            "ringkasan": "Sajian karakter dan dakwah budaya yang ringan untuk penonton lintas generasi.",
+            "status": "draf",
+            "urutan": 4
+        },
+        {
+            "jenis": "video",
+            "judul": "Dokumentasi Pementasan",
+            "kategori": "Arsip",
+            "ringkasan": "Koleksi video pertunjukan lapangan, kerja sama komunitas, dan catatan perjalanan budaya sanggar.",
+            "status": "draf",
+            "urutan": 5
+        }
+    ]
+}

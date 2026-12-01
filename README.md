@@ -1,67 +1,23 @@
 # Sanggar Putra Satria Laras
 
-Website company profile publik berbasis React + Vite untuk Sanggar Putra Satria Laras di Desa Bengle, Kecamatan Talang, Kabupaten Tegal. Versi ini disiapkan sebagai website statis yang matang untuk profil resmi, informasi pementasan, edukasi budaya, galeri, sinema wayang, wawasan budaya, dan kontak kerja sama.
+Situs publik dan panel pengelola Sanggar Putra Satria Laras, dibangun dengan Laravel 13, Breeze, Inertia 2, React 19, Tailwind CSS 4, dan MySQL. Aset dan data awal berasal dari proyek profil sanggar sebelumnya.
 
-## Stack
+## Siapkan aplikasi
 
-- React
-- Vite
-- React Router
-- Tailwind CSS v4
-- JavaScript JSX
+Gunakan PHP 8.4+, Composer, Node.js 22.12+ atau 24 LTS, dan MySQL 8.0+. Buat basis data dengan nama `satrialaras_profile`, lalu isi kredensial MySQL dan alamat situs di `.env`.
 
-## Cara install
-
-```bash
-npm install
+```sh
+cp -n .env.example .env && composer install && npm ci --ignore-scripts && php artisan key:generate --no-interaction && php artisan migrate --seed && php artisan sanggar:buat-pengelola
 ```
 
-## Menjalankan lokal
+Jalankan perintah tersebut dari akar proyek saat instalasi baru. Untuk mereset kata sandi akun yang sudah ada, pakai `php artisan sanggar:buat-pengelola --atur-ulang`. Kata sandi dimasukkan melalui prompt terminal.
 
-```bash
-npm run dev
-```
+## Pengelolaan konten
 
-## Build produksi
+Masuk di `/masuk`. Dari `/pengelola`, admin dapat mengubah halaman, mengatur layanan, jadwal, galeri, video dan wawasan, serta memperbarui alamat dan narahubung. Jadwal sebelum tanggal hari ini di zona WIB otomatis masuk arsip. Foto disimpan di penyimpanan lokal privat dan dapat diakses melalui situs setelah terbit. Video memerlukan tautan HTTPS. Wawasan tampil sebagai ringkasan dan mendapatkan halaman baca ketika isi lengkap diisi.
 
-```bash
-npm run build
-```
+## Menjalankan situs
 
-Hasil build akan tersedia di folder `dist/` dan siap diunggah ke hosting statis.
+Jalankan `composer run dev` untuk pengembangan lokal. URL bawaan adalah `http://localhost:8000`.
 
-## Deploy ke hosting statis / Hostinger
-
-1. Jalankan `npm run build`.
-2. Unggah seluruh isi folder `dist/` ke `public_html` atau direktori tujuan hosting.
-3. Pastikan file `.htaccess` ikut terbawa agar route React Router tetap berjalan di hosting Apache/Hostinger.
-4. Jika domain final berbeda, perbarui URL kanonis di `index.html`, `public/robots.txt`, `public/sitemap.xml`, dan `src/lib/seo.js`.
-
-## Catatan
-
-Website ini adalah versi publik statis tanpa admin, backend, login, API, database, atau CMS. Seluruh konten yang biasanya dinamis saat ini dikelola dari file constants agar mudah dikembangkan di tahap berikutnya.
-
-## Folder penting
-
-- `src/Components/ui` untuk komponen reusable
-- `src/Components/layout` untuk navbar, footer, dan layout publik
-- `src/Components/section` untuk section beranda dan CTA
-- `src/Pages` untuk seluruh halaman publik
-- `src/constants` untuk data statis website
-- `src/hooks` untuk hook seperti SEO/title
-- `src/lib` untuk utilitas WhatsApp dan SEO
-- `public` untuk favicon, manifest, sitemap, robots, dan `.htaccess`
-
-## Mengganti data konten
-
-Semua data inti dapat diubah langsung dari folder `src/constants`:
-
-- `siteData.js` untuk identitas umum, kontak, sorotan, dan statistik
-- `navigationData.js` untuk menu navigasi
-- `profileData.js` untuk konten Tentang Sanggar, Ki Haryo, dan Wayang Santri
-- `serviceData.js` untuk katalog layanan
-- `eventData.js` untuk jadwal budaya
-- `galleryData.js` untuk placeholder galeri
-- `videoData.js` untuk daftar video
-- `articleData.js` untuk daftar artikel
-- `seoData.js` untuk title dan description per halaman
+Pada deploy, arahkan document root ke `public/`, isi `APP_URL` dengan asal URL situs, dan gunakan direktori penyimpanan persisten untuk `storage/app/private`. Jalankan `npm run build` di runner yang menyiapkan aset. Perintah itu menghasilkan aset klien dan bundel SSR. Jalankan `php artisan inertia:start-ssr` sebagai proses yang diawasi pada host aplikasi agar halaman publik dikirim sebagai HTML lengkap. Gunakan `php artisan inertia:stop-ssr` sebelum proses SSR dimulai ulang saat deploy. Jika SSR berada di host lain, isi `INERTIA_SSR_URL` dengan URL layanan yang dapat dijangkau aplikasi. Jika bundel SSR hanya tersedia di host SSR, isi juga `INERTIA_SSR_ENSURE_BUNDLE_EXISTS=false`. Port SSR digunakan melalui jaringan internal.

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ asset('aset/tanda-sanggar.svg') }}" type="image/svg+xml">
+    @if (isset($seo))
+        <meta property="og:site_name" content="{{ config('sanggar.nama') }}">
+        <meta property="og:locale" content="id_ID">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="{{ asset('aset/sampul-sanggar.png') }}">
+        <meta name="twitter:card" content="summary_large_image">
+    @endif
+    @inertiaHead
+    @unless ($__inertiaSsrResponse ?? null)
+        @if (isset($seo))
+            <title inertia>{{ $seo['judul'] }}</title>
+            <meta inertia="deskripsi" name="description" content="{{ $seo['deskripsi'] }}">
+            <link inertia="kanonis" rel="canonical" href="{{ $seo['kanonis'] }}">
+            <meta inertia="og-judul" property="og:title" content="{{ $seo['judul'] }}">
+            <meta inertia="og-deskripsi" property="og:description" content="{{ $seo['deskripsi'] }}">
+            <meta inertia="og-url" property="og:url" content="{{ $seo['kanonis'] }}">
+        @else
+            <title inertia>Pengelola Sanggar Putra Satria Laras</title>
+            <meta name="robots" content="noindex, nofollow">
+        @endif
+    @endunless
+    @viteReactRefresh
+    @vite('resources/js/aplikasi.tsx')
+</head>
+<body>
+    @inertia
+</body>
+</html>
