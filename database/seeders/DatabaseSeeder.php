@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Halaman;
 use App\Models\Konten;
 use App\Models\PengaturanSanggar;
 use Illuminate\Database\Seeder;
@@ -17,10 +16,6 @@ class DatabaseSeeder extends Seeder
 
         DB::transaction(function () use ($data): void {
             PengaturanSanggar::firstOrCreate(['id' => 1], ['informasi' => $data['pengaturan']]);
-
-            foreach ($data['halaman'] as $halaman) {
-                Halaman::firstOrCreate(['slug' => $halaman['slug']], $halaman);
-            }
 
             foreach ($data['konten'] as $konten) {
                 $slug = $konten['slug'] ?? Str::slug($konten['judul']);

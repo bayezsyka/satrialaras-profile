@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Halaman;
 use App\Models\Konten;
 use App\Models\PengaturanSanggar;
 use Illuminate\Http\Request;
@@ -16,9 +15,7 @@ class PublikController extends Controller
 {
     public function beranda(): Response
     {
-        $halaman = $this->halaman('beranda');
-
-        return $this->tampilkan('beranda', $halaman, [
+        return $this->tampilkan('beranda', 'beranda', [
             'layanan' => Konten::terbit()->where('jenis', 'layanan')->orderBy('urutan')->orderBy('id')->limit(4)
                 ->get()->map(fn (Konten $konten) => $konten->dataPublik()),
             'agenda' => Konten::terbit()->where('jenis', 'jadwal')->where('tanggal', '>=', today()->toDateString())
@@ -32,7 +29,7 @@ class PublikController extends Controller
 
     public function profil(string $slug): Response
     {
-        return $this->tampilkan('profil', $this->halaman($slug));
+        return $this->tampilkan('profil', $slug);
     }
 
     public function katalog(Request $request, string $jenis): Response
@@ -64,7 +61,7 @@ class PublikController extends Controller
             ->appends($aktif ? ['kategori' => $aktif] : [])
             ->through(fn (Konten $konten) => $konten->dataPublik($jenis === 'layanan'));
 
-        return $this->tampilkan('katalog', $this->halaman($jenis), [
+        return $this->tampilkan('katalog', $jenis, [
             'jenis' => $jenis,
             'katalog' => $data,
             'kategori' => $kategori,
@@ -76,16 +73,15 @@ class PublikController extends Controller
     public function wawasan(string $slug): Response
     {
         $konten = Konten::terbit()->where('jenis', 'wawasan')->where('slug', $slug)->whereNotNull('isi')->firstOrFail();
-        $halaman = $this->halaman('wawasan');
 
-        return $this->tampilkan('wawasan', $halaman, [
+        return $this->tampilkan('wawasan', 'wawasan', [
             'artikel' => $konten->dataPublik(true),
         ], $konten->judul, $konten->ringkasan, '/wawasan/'.$konten->slug);
     }
 
     public function kontak(): Response
     {
-        return $this->tampilkan('kontak', $this->halaman('kontak'));
+        return $this->tampilkan('kontak', 'kontak');
     }
 
     public function foto(Request $request, string $slug): StreamedResponse
@@ -114,24 +110,18 @@ class PublikController extends Controller
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
-    private function halaman(string $slug): Halaman
-    {
-        return Halaman::where('slug', $slug)->firstOrFail();
-    }
-
     private function tampilkan(
         string $komponen,
-        Halaman $halaman,
+        string $slug,
         array $properti = [],
         ?string $judul = null,
         ?string $deskripsi = null,
         ?string $jalur = null,
     ): Response {
         $nama = config('sanggar.nama');
-        $slug = $halaman->slug;
         $seo = [
             'judul' => ($judul ?? ($slug === 'beranda' ? $nama : config("sanggar.halaman.{$slug}").' | '.$nama)),
-            'deskripsi' => $deskripsi ?? $halaman->pengantar ?? config("sanggar.deskripsi.{$slug}"),
+            'deskripsi' => $deskripsi ?? config("sanggar.deskripsi.{$slug}") ?? config('sanggar.deskripsi.beranda'),
             'kanonis' => url($jalur ?? ($slug === 'beranda' ? '/' : '/'.$slug)),
         ];
 
@@ -140,7 +130,7 @@ class PublikController extends Controller
         }
 
         return Inertia::render('publik/'.$komponen, [
-            'halaman' => $halaman->only(['slug', 'judul', 'pengantar', 'bagian']),
+            'slug' => $slug,
             'sanggar' => ['nama' => $nama, ...PengaturanSanggar::findOrFail(1)->informasi],
             'seo' => $seo,
             ...$properti,

@@ -35,7 +35,18 @@ class KontenController extends Controller
             'cari' => $cari,
             'status' => $status,
             'katalog' => $kueri->orderByDesc('updated_at')->orderByDesc('id')
-                ->paginate(15, ['id', 'judul', 'kategori', 'status', 'tanggal'])
+                ->paginate(15, ['id', 'slug', 'judul', 'kategori', 'status', 'tanggal', 'lokasi', 'foto'])
+                ->through(fn (Konten $item): array => [
+                    'id' => $item->id,
+                    'judul' => $item->judul,
+                    'kategori' => $item->kategori,
+                    'status' => $item->status,
+                    'tanggal' => $item->tanggal?->format('Y-m-d'),
+                    'lokasi' => $item->lokasi,
+                    'foto' => $jenis === 'galeri' && $item->foto
+                        ? route('galeri.foto', ['slug' => $item->slug], absolute: false)
+                        : null,
+                ])
                 ->appends(array_filter(['cari' => $cari, 'status' => $status], fn ($nilai) => $nilai !== '')),
         ]);
     }

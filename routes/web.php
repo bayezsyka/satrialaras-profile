@@ -3,7 +3,6 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Pengelola\BerandaController;
-use App\Http\Controllers\Pengelola\HalamanController;
 use App\Http\Controllers\Pengelola\KontenController;
 use App\Http\Controllers\Pengelola\PengaturanController;
 use App\Http\Controllers\PublikController;
@@ -35,9 +34,6 @@ Route::middleware(['auth', 'auth.session'])->prefix('pengelola')->name('pengelol
     Route::get('/akun', fn () => Inertia::render('pengelola/akun'))->name('akun');
     Route::put('/akun', [PasswordController::class, 'update'])->name('akun.perbarui');
 
-    Route::get('/halaman', [HalamanController::class, 'index'])->name('halaman.index');
-    Route::get('/halaman/{halaman:slug}', [HalamanController::class, 'edit'])->name('halaman.ubah');
-    Route::put('/halaman/{halaman:slug}', [HalamanController::class, 'update'])->name('halaman.perbarui');
     Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.ubah');
     Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.perbarui');
 

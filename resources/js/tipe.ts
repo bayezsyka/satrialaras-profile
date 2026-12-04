@@ -1,22 +1,4 @@
-export type Entri = {
-    judul?: string | null;
-    waktu?: string | null;
-    teks?: string | null;
-    butir?: (string | null)[] | null;
-};
-
-export type Bagian = {
-    judul: string;
-    jenis: 'narasi' | 'daftar' | 'entri' | 'linimasa';
-    entri: Entri[];
-};
-
-export type Halaman = {
-    slug: string;
-    judul: string;
-    pengantar: string | null;
-    bagian: Bagian[];
-};
+export type JenisKonten = 'layanan' | 'jadwal' | 'galeri' | 'video' | 'wawasan';
 
 export type InformasiSanggar = {
     semboyan: string;
@@ -38,12 +20,10 @@ export type InformasiSanggar = {
 };
 
 export type PropertiPublik = {
-    halaman: Halaman;
+    slug: string;
     sanggar: InformasiSanggar & { nama: string };
     seo: { judul: string; deskripsi: string; kanonis: string };
 };
-
-export type JenisKonten = 'layanan' | 'jadwal' | 'galeri' | 'video' | 'wawasan';
 
 export type Konten = {
     slug: string;
@@ -73,4 +53,16 @@ export type Paginasi<T> = {
     next_page_url: string | null;
     prev_page_url: string | null;
     total: number;
+};
+
+export type LinimasaItem = {
+    periode: string;
+    judul: string;
+    keterangan: string;
+};
+
+export type PilarItem = {
+    judul: string;
+    deskripsi: string;
+    ikon: 'budaya' | 'dakwah' | 'inovasi' | 'edukasi';
 };
