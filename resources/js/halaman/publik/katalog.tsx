@@ -3,49 +3,49 @@ import { Check, ExternalLink, Maximize2, Play, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { tajukKatalog } from '../../data/halaman-statis';
 import {
-    BarisAgenda, DaftarWawasan, JudulPublik, NavigasiHalaman, TataLetakPublik,
+    BarisAgenda, JudulPublik, NavigasiHalaman, TataLetakPublik,
     TautanLuar, whatsapp,
 } from '../../komponen/publik';
 import type { JenisKonten, KontenPublik, Paginasi, PropertiPublik } from '../../tipe';
 
+type JenisKatalog = Exclude<JenisKonten, 'wawasan'>;
+
 type Properti = PropertiPublik & {
-    jenis: JenisKonten;
+    jenis: JenisKatalog;
     katalog: Paginasi<KontenPublik>;
     kategori: string[];
     kategori_aktif: string | null;
     hari_ini: string;
 };
 
-const pesanKosong: Record<JenisKonten, string> = {
+const pesanKosong: Record<JenisKatalog, string> = {
     jadwal: 'Belum ada agenda yang diumumkan.',
     program: 'Belum ada program sanggar yang ditampilkan.',
     galeri: 'Belum ada foto yang diterbitkan.',
     video: 'Belum ada video yang diterbitkan.',
-    wawasan: 'Belum ada tulisan yang diterbitkan.',
 };
 
 function idYoutube(tautan: string): string | null {
     try {
         const url = new URL(tautan);
+        const [, jalur, video] = url.pathname.split('/');
+        let id = null;
+
         if (url.hostname === 'youtu.be') {
-            return url.pathname.slice(1) || null;
+            id = jalur;
+        } else if (url.hostname === 'youtube.com' || url.hostname.endsWith('.youtube.com')) {
+            id = ['shorts', 'live', 'embed'].includes(jalur) ? video : url.searchParams.get('v');
         }
-        if (url.hostname.includes('youtube.com')) {
-            if (url.pathname.startsWith('/shorts/')) {
-                return url.pathname.split('/')[2] || null;
-            }
-            return url.searchParams.get('v');
-        }
+
+        return id && /^[\w-]{11}$/.test(id) ? id : null;
     } catch {
         return null;
     }
-
-    return null;
 }
 
 function Program({ data, nomor, nama }: { data: KontenPublik[]; nomor: string; nama: string }) {
     return (
-        <div className="space-y-6">
+        <div className="divide-y divide-garis border-y border-garis">
             {data.map((item) => {
                 const rincian = [
                     { label: 'Cocok untuk', nilai: item.cocok_untuk },
@@ -57,9 +57,9 @@ function Program({ data, nomor, nama }: { data: KontenPublik[]; nomor: string; n
                     <article
                         key={item.slug}
                         id={item.slug}
-                        className="rounded-2xl border border-[#ded3c4] bg-[#fffdf8] p-6 sm:p-8"
+                        className="py-7 first:pt-7 sm:py-10"
                     >
-                        <div className="flex flex-col justify-between gap-4 border-b border-[#ded3c4] pb-6 md:flex-row md:items-start">
+                        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
                             <div className="max-w-2xl">
                                 <h2 className="font-tajuk text-3xl font-medium text-[#202924] sm:text-4xl">{item.judul}</h2>
                                 {item.ringkasan && (
@@ -80,9 +80,9 @@ function Program({ data, nomor, nama }: { data: KontenPublik[]; nomor: string; n
                         </div>
 
                         {rincian.length > 0 && (
-                            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+                            <div className="mt-7 grid grid-cols-1 gap-6 border-t border-garis pt-5 sm:grid-cols-2 lg:grid-cols-3">
                                 {rincian.map(({ label, nilai }) => (
-                                    <div key={label} className="rounded-xl border border-[#ded3c4] bg-[#f1e9da]/55 p-4">
+                                    <div key={label}>
                                         <h3 className="text-sm font-bold text-[#9b462b]">{label}</h3>
                                         <ul className="mt-3 space-y-2">
                                             {nilai?.map((x, i) => (
@@ -167,7 +167,7 @@ export default function Katalog({ jenis, katalog, kategori, kategori_aktif, hari
                 )}
 
                 {data.length === 0 && (
-                    <p className="rounded-xl border border-[#ded3c4] bg-[#fffdf8] p-6 text-sm text-[#4b554d]">
+                    <p className="border-t border-garis py-6 text-tinta-muda">
                         {pesanKosong[jenis]}
                     </p>
                 )}
@@ -184,7 +184,7 @@ export default function Katalog({ jenis, katalog, kategori, kategori_aktif, hari
                                 {mendatang.length > 0 ? (
                                     <BarisAgenda data={mendatang} />
                                 ) : (
-                                    <p className="rounded-xl border border-[#ded3c4] bg-[#fffdf8] p-6 text-sm text-[#4b554d]">
+                                    <p className="border-t border-garis py-6 text-tinta-muda">
                                         Belum ada agenda mendatang yang diumumkan.
                                     </p>
                                 )}
@@ -202,12 +202,12 @@ export default function Katalog({ jenis, katalog, kategori, kategori_aktif, hari
                 {jenis === 'galeri' && data.length > 0 && (
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         {data.map((item) => item.foto && (
-                            <figure key={item.slug} className="overflow-hidden rounded-2xl border border-[#ded3c4] bg-[#fffdf8]">
+                            <figure key={item.slug} className="min-w-0">
                                 <button
                                     type="button"
                                     onClick={() => aturFotoAktif(item)}
                                     aria-label={`Perbesar foto ${item.judul}`}
-                                    className="group relative block aspect-[4/3] w-full overflow-hidden bg-[#f1e9da] text-left"
+                                    className="group relative block aspect-[4/3] w-full overflow-hidden rounded-lg bg-kertas-tua text-left"
                                 >
                                     <img
                                         src={item.foto}
@@ -220,9 +220,9 @@ export default function Katalog({ jenis, katalog, kategori, kategori_aktif, hari
                                         <Maximize2 size={16} aria-hidden="true" />
                                     </span>
                                 </button>
-                                <figcaption className="p-5">
-                                    {item.kategori && <p className="text-xs font-semibold text-[#9b462b]">{item.kategori}</p>}
-                                    <h2 className="font-tajuk mt-1 text-2xl font-medium text-[#202924]">{item.judul}</h2>
+                                <figcaption className="mt-3">
+                                    <h2 className="font-tajuk text-2xl font-medium text-tinta">{item.judul}</h2>
+                                    {item.kategori && <p className="mt-1 text-sm font-semibold text-tembaga">{item.kategori}</p>}
                                     {item.ringkasan && <p className="mt-2 text-sm leading-relaxed text-[#4b554d]">{item.ringkasan}</p>}
                                 </figcaption>
                             </figure>
@@ -231,52 +231,36 @@ export default function Katalog({ jenis, katalog, kategori, kategori_aktif, hari
                 )}
 
                 {jenis === 'video' && data.length > 0 && (
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
                         {data.map((item) => {
                             if (!item.tautan) return null;
                             const yt = idYoutube(item.tautan);
 
                             return (
-                                <article key={item.slug} className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#ded3c4] bg-[#fffdf8]">
-                                    <div>
+                                <article key={item.slug} className={yt ? 'min-w-0' : 'border-t border-garis pt-4'}>
+                                    <a href={item.tautan} target="_blank" rel="noopener noreferrer" className="group block hover:text-tembaga">
                                         {yt && (
-                                            <a
-                                                href={item.tautan}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                aria-label={`Tonton ${item.judul}`}
-                                                className="group relative block aspect-video overflow-hidden bg-[#203830]"
-                                            >
-                                                <img
-                                                    src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`}
-                                                    alt={item.judul}
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                                                />
-                                                <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/35">
-                                                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#fcf9f2] text-[#9b462b] shadow-md">
-                                                        <Play size={20} aria-hidden="true" />
-                                                    </span>
+                                            <span className="relative mb-3 block aspect-video overflow-hidden rounded-lg bg-rimba">
+                                                <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" decoding="async"
+                                                    className="h-full w-full object-cover" />
+                                                <span className="absolute bottom-3 left-3 inline-flex h-11 w-11 items-center justify-center rounded-md bg-kertas text-rimba">
+                                                    <Play size={19} aria-hidden="true" />
                                                 </span>
-                                            </a>
+                                            </span>
                                         )}
-                                        <div className="p-5">
-                                            {item.kategori && <p className="text-xs font-semibold text-[#9b462b]">{item.kategori}</p>}
-                                            <h2 className="font-tajuk mt-1 text-2xl font-medium text-[#202924]">{item.judul}</h2>
-                                            {item.ringkasan && <p className="mt-2 text-sm leading-relaxed text-[#4b554d]">{item.ringkasan}</p>}
-                                        </div>
-                                    </div>
-                                    <div className="px-5 pb-5">
-                                        <TautanLuar href={item.tautan}>Tonton video</TautanLuar>
-                                    </div>
+                                        <h2 className="font-tajuk text-2xl font-medium">
+                                            <span className="sr-only">Tonton </span>{item.judul}
+                                            <ExternalLink size={14} className="ml-2 inline text-tembaga" aria-hidden="true" />
+                                        </h2>
+                                    </a>
+                                    {item.kategori && <p className="mt-1 text-sm font-semibold text-tembaga">{item.kategori}</p>}
+                                    {item.ringkasan && <p className="mt-2 text-sm leading-relaxed text-tinta-muda">{item.ringkasan}</p>}
                                 </article>
                             );
                         })}
                     </div>
                 )}
 
-                {jenis === 'wawasan' && data.length > 0 && <DaftarWawasan data={data} tingkat="h2" />}
                 <NavigasiHalaman data={katalog} />
             </div>
 

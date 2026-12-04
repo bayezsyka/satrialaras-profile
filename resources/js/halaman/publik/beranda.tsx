@@ -2,9 +2,9 @@ import { Link } from '@inertiajs/react';
 import { ArrowRight, Compass, GraduationCap, HeartHandshake, MapPin, Shield } from 'lucide-react';
 import { dataBeranda } from '../../data/halaman-statis';
 import { BarisAgenda, DaftarWawasan, TataLetakPublik, TautanAksi } from '../../komponen/publik';
-import type { KontenPublik, PilarItem, PropertiPublik } from '../../tipe';
+import type { Artikel, KontenPublik, PilarItem, PropertiPublik } from '../../tipe';
 
-type Properti = PropertiPublik & { program: KontenPublik[]; agenda: KontenPublik[]; arsip: KontenPublik[]; wawasan: KontenPublik[] };
+type Properti = PropertiPublik & { program: KontenPublik[]; agenda: KontenPublik[]; arsip: KontenPublik[]; wawasan: Artikel[] };
 
 const ikonPilarMap: Record<PilarItem['ikon'], typeof Shield> = {
     budaya: Shield,

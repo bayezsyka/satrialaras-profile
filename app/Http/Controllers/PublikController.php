@@ -7,6 +7,7 @@ use App\Models\PengaturanSanggar;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -16,14 +17,14 @@ class PublikController extends Controller
     public function beranda(): Response
     {
         return $this->tampilkan('beranda', 'beranda', [
-            'program' => Konten::terbit()->where('jenis', 'program')->orderBy('urutan')->orderBy('id')->limit(4)
+            'program' => Konten::terbit()->where('jenis', 'program')->orderBy('id')->limit(4)
                 ->get()->map(fn (Konten $konten) => $konten->dataPublik()),
             'agenda' => Konten::terbit()->where('jenis', 'jadwal')->where('tanggal', '>=', today()->toDateString())
                 ->orderBy('tanggal')->orderBy('id')->limit(3)->get()->map(fn (Konten $konten) => $konten->dataPublik()),
             'arsip' => Konten::terbit()->where('jenis', 'jadwal')->where('tanggal', '<', today()->toDateString())
                 ->orderByDesc('tanggal')->orderByDesc('id')->limit(3)->get()->map(fn (Konten $konten) => $konten->dataPublik()),
-            'wawasan' => Konten::terbit()->where('jenis', 'wawasan')->orderBy('urutan')->orderBy('id')->limit(3)
-                ->get()->map(fn (Konten $konten) => $konten->dataPublik()),
+            'wawasan' => Konten::terbit()->where('jenis', 'wawasan')->publikasiTerbaru()->limit(3)
+                ->get()->map(fn (Konten $konten) => $konten->artikelPublik()),
         ]);
     }
 
@@ -52,12 +53,14 @@ class PublikController extends Controller
         if ($jenis === 'jadwal') {
             $kueri->orderByRaw('CASE WHEN tanggal >= ? THEN 0 ELSE 1 END', [$hariIni])
                 ->orderByRaw('CASE WHEN tanggal >= ? THEN tanggal END ASC', [$hariIni])
-                ->orderByDesc('tanggal');
+                ->orderByDesc('tanggal')->orderBy('id');
+        } elseif ($jenis === 'program') {
+            $kueri->orderBy('id');
         } else {
-            $kueri->orderBy('urutan');
+            $kueri->publikasiTerbaru();
         }
 
-        $data = $kueri->orderBy('id')->paginate($jenis === 'program' ? 30 : 12)
+        $data = $kueri->paginate($jenis === 'program' ? 30 : 12)
             ->appends($aktif ? ['kategori' => $aktif] : [])
             ->through(fn (Konten $konten) => $konten->dataPublik($jenis === 'program'));
 
@@ -70,13 +73,52 @@ class PublikController extends Controller
         ]);
     }
 
+    public function daftarWawasan(Request $request): Response
+    {
+        $kueri = Konten::terbit()->where('jenis', 'wawasan');
+        $kategori = (clone $kueri)->whereNotNull('kategori')->distinct()->orderBy('kategori')->pluck('kategori');
+        $pilihan = $request->query('kategori');
+        $aktif = is_string($pilihan) && $kategori->containsStrict($pilihan) ? $pilihan : null;
+        $kata = $request->query('cari');
+        $cari = is_string($kata) ? Str::limit(trim($kata), 100, '') : '';
+
+        $katalog = $kueri->when($aktif, fn ($kueri) => $kueri->where('kategori', $aktif))
+            ->when($cari !== '', fn ($kueri) => $kueri->where(function ($kueri) use ($cari): void {
+                $kueri->whereLike('judul', '%'.$cari.'%')->orWhereLike('ringkasan', '%'.$cari.'%');
+            }))
+            ->publikasiTerbaru()->paginate(10)
+            ->appends(array_filter(['kategori' => $aktif, 'cari' => $cari], fn ($nilai) => filled($nilai)))
+            ->through(fn (Konten $konten) => $konten->artikelPublik());
+
+        return $this->tampilkan('daftar-wawasan', 'wawasan', [
+            'katalog' => $katalog,
+            'kategori' => $kategori,
+            'kategori_aktif' => $aktif,
+            'cari' => $cari,
+        ]);
+    }
+
     public function wawasan(string $slug): Response
     {
-        $konten = Konten::terbit()->where('jenis', 'wawasan')->where('slug', $slug)->whereNotNull('isi')->firstOrFail();
+        $kueri = Konten::terbit()->where('jenis', 'wawasan');
+        $konten = (clone $kueri)->where('slug', $slug)->firstOrFail();
+        $isiHtml = $konten->isiArtikelHtml();
+        $terkait = $kueri->whereKeyNot($konten->id)
+            ->orderByRaw('CASE WHEN kategori = ? THEN 0 ELSE 1 END', [$konten->kategori])
+            ->publikasiTerbaru()->limit(3)->get()->map(fn (Konten $artikel) => $artikel->artikelPublik());
 
         return $this->tampilkan('wawasan', 'wawasan', [
-            'artikel' => $konten->dataPublik(true),
-        ], $konten->judul, $konten->ringkasan, '/wawasan/'.$konten->slug);
+            'artikel' => [
+                ...$konten->artikelPublik(),
+                'isi' => $isiHtml === null ? $konten->isi : null,
+                'isi_html' => $isiHtml,
+            ],
+            'terkait' => $terkait,
+        ], $konten->judul, $konten->ringkasan, '/wawasan/'.$konten->slug, [
+            'tipe' => 'article',
+            'gambar' => $konten->foto ? route('wawasan.foto', ['slug' => $konten->slug]) : null,
+            'tanggal_terbit' => $konten->diterbitkan_pada?->toIso8601String() ?? $konten->tanggalTerbit(),
+        ]);
     }
 
     public function kontak(): Response
@@ -86,7 +128,17 @@ class PublikController extends Controller
 
     public function foto(Request $request, string $slug): StreamedResponse
     {
-        $foto = Konten::where('jenis', 'galeri')->where('slug', $slug)
+        return $this->kirimFoto($request, 'galeri', $slug);
+    }
+
+    public function fotoWawasan(Request $request, string $slug): StreamedResponse
+    {
+        return $this->kirimFoto($request, 'wawasan', $slug);
+    }
+
+    private function kirimFoto(Request $request, string $jenis, string $slug): StreamedResponse
+    {
+        $foto = Konten::where('jenis', $jenis)->where('slug', $slug)
             ->when(! $request->user(), fn ($kueri) => $kueri->terbit())
             ->value('foto');
         $penyimpanan = Storage::disk('local');
@@ -103,7 +155,7 @@ class PublikController extends Controller
     {
         $jalur = collect(array_keys(config('sanggar.halaman')))
             ->map(fn (string $slug) => $slug === 'beranda' ? '/' : '/'.$slug)
-            ->concat(Konten::terbit()->where('jenis', 'wawasan')->whereNotNull('isi')
+            ->concat(Konten::terbit()->where('jenis', 'wawasan')
                 ->orderBy('id')->pluck('slug')->map(fn (string $slug) => '/wawasan/'.$slug));
 
         return response()->view('sitemap', ['alamat' => $jalur->map(fn (string $path) => url($path))])
@@ -117,13 +169,16 @@ class PublikController extends Controller
         ?string $judul = null,
         ?string $deskripsi = null,
         ?string $jalur = null,
+        array $metadata = [],
     ): Response {
         $nama = config('sanggar.nama');
         $seo = [
             'judul' => ($judul ?? ($slug === 'beranda' ? $nama : config("sanggar.halaman.{$slug}").' | '.$nama)),
             'deskripsi' => $deskripsi ?? config("sanggar.deskripsi.{$slug}") ?? config('sanggar.deskripsi.beranda'),
             'kanonis' => url($jalur ?? ($slug === 'beranda' ? '/' : '/'.$slug)),
+            ...$metadata,
         ];
+        $seo['gambar'] ??= asset('aset/sampul-sanggar.png');
 
         if ($judul !== null) {
             $seo['judul'] .= ' | '.$nama;

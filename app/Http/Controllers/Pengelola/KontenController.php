@@ -35,7 +35,7 @@ class KontenController extends Controller
             'cari' => $cari,
             'status' => $status,
             'katalog' => $kueri->orderByDesc('updated_at')->orderByDesc('id')
-                ->paginate(15, ['id', 'slug', 'judul', 'kategori', 'status', 'tanggal', 'lokasi', 'foto'])
+                ->paginate(15, ['id', 'jenis', 'slug', 'judul', 'kategori', 'status', 'tanggal', 'lokasi', 'foto', 'penulis', 'diterbitkan_pada'])
                 ->through(fn (Konten $item): array => [
                     'id' => $item->id,
                     'judul' => $item->judul,
@@ -43,9 +43,9 @@ class KontenController extends Controller
                     'status' => $item->status,
                     'tanggal' => $item->tanggal?->format('Y-m-d'),
                     'lokasi' => $item->lokasi,
-                    'foto' => $jenis === 'galeri' && $item->foto
-                        ? route('galeri.foto', ['slug' => $item->slug], absolute: false)
-                        : null,
+                    'foto' => $item->alamatFoto(),
+                    'penulis' => $item->penulis,
+                    'tanggal_terbit' => $item->tanggalTerbit(),
                 ])
                 ->appends(array_filter(['cari' => $cari, 'status' => $status], fn ($nilai) => $nilai !== '')),
         ]);
@@ -99,8 +99,9 @@ class KontenController extends Controller
             'jenis' => $jenis,
             'judul' => config("sanggar.konten.{$jenis}"),
             'konten' => $data === null ? null : [
-                ...Arr::except($data, ['foto', 'created_at', 'updated_at']),
-                'foto' => $konten->foto ? route('galeri.foto', ['slug' => $konten->slug], absolute: false) : null,
+                ...Arr::except($data, ['foto', 'urutan', 'isi_berformat', 'diterbitkan_pada', 'created_at', 'updated_at']),
+                'foto' => $konten->alamatFoto(),
+                'tanggal_terbit' => $konten->tanggalTerbit(),
             ],
             'kategori' => Konten::where('jenis', $jenis)->whereNotNull('kategori')->distinct()->orderBy('kategori')->pluck('kategori'),
         ]);
@@ -113,9 +114,15 @@ class KontenController extends Controller
             'judul' => ['required', 'string', 'max:200'],
             'ringkasan' => [$jenis === 'wawasan' && ! $draf ? 'required' : 'nullable', 'string', 'max:1600'],
             'status' => ['required', Rule::in(['draf', 'terbit'])],
-            ...($jenis === 'jadwal' ? [] : ['urutan' => ['required', 'integer', 'min:0', 'max:10000']]),
             ...($jenis === 'program' ? [] : ['kategori' => ['nullable', 'string', 'max:100']]),
         ];
+
+        if (in_array($jenis, ['galeri', 'wawasan'], true)) {
+            $aturan += [
+                'berkas' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:max_width=8000,max_height=8000'],
+                'teks_alternatif' => ['nullable', 'string', 'max:255'],
+            ];
+        }
 
         $aturan += match ($jenis) {
             'program' => [
@@ -131,13 +138,12 @@ class KontenController extends Controller
                 'format' => ['nullable', 'string', 'max:255'],
                 'lakon' => ['nullable', 'string', 'max:255'],
             ],
-            'galeri' => [
-                'berkas' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:max_width=8000,max_height=8000'],
-                'teks_alternatif' => ['nullable', 'string', 'max:255'],
-            ],
+            'galeri' => [],
             'video' => ['tautan' => [$draf ? 'nullable' : 'required', 'url:https', 'max:2048']],
             'wawasan' => [
                 'isi' => ['nullable', 'string', 'max:40000'],
+                'penulis' => ['nullable', 'string', 'max:120'],
+                'hapus_foto' => ['sometimes', 'boolean'],
             ],
         };
 
@@ -152,18 +158,36 @@ class KontenController extends Controller
         }
 
         $berkas = Arr::pull($data, 'berkas');
-        $fotoBaru = $berkas?->store('galeri', 'local');
+        $hapusFoto = (bool) Arr::pull($data, 'hapus_foto', false);
+        $fotoBaru = $berkas?->store($jenis, 'local');
 
         if ($fotoBaru === false) {
             throw ValidationException::withMessages(['berkas' => 'Foto gagal disimpan. Coba unggah kembali.']);
         }
 
         try {
-            $fotoLama = DB::transaction(function () use ($data, $jenis, $id, $fotoBaru): ?string {
+            $fotoLama = DB::transaction(function () use ($data, $jenis, $id, $fotoBaru, $hapusFoto): ?string {
                 $konten = $id === null ? new Konten : $this->kueriKonten($jenis, $id)->lockForUpdate()->firstOrFail();
+                $terbit = $data['status'] === 'terbit';
 
-                if ($jenis === 'galeri' && $data['status'] === 'terbit' && ! $fotoBaru && ! $konten->foto) {
+                if ($jenis === 'galeri' && $terbit && ! $fotoBaru && ! $konten->foto) {
                     throw ValidationException::withMessages(['berkas' => 'Unggah foto sebelum menerbitkan galeri.']);
+                }
+
+                if ($jenis === 'wawasan') {
+                    $isi = array_key_exists('isi', $data) ? $data['isi'] : $konten->isi;
+                    // Ringkasan lama tetap bisa diperbarui sebelum naskah lengkap tersedia.
+                    $ringkasanLama = $konten->status === 'terbit' && blank($konten->isi);
+                    if ($terbit && blank($isi) && ! $ringkasanLama) {
+                        throw ValidationException::withMessages(['isi' => 'Tulis isi artikel sebelum menerbitkannya.']);
+                    }
+                    if ($isi !== $konten->isi) {
+                        $konten->isi_berformat = true;
+                    }
+                }
+
+                if ($terbit && $konten->status !== 'terbit' && $konten->diterbitkan_pada === null) {
+                    $konten->diterbitkan_pada = now();
                 }
 
                 if ($id === null) {
@@ -174,10 +198,10 @@ class KontenController extends Controller
                     $konten->fill(['jenis' => $jenis, 'slug' => $slug]);
                 }
 
-                $fotoLama = $konten->foto;
+                $fotoLama = $fotoBaru || $hapusFoto ? $konten->foto : null;
                 $konten->fill($data);
-                if ($fotoBaru) {
-                    $konten->foto = $fotoBaru;
+                if ($fotoBaru || $hapusFoto) {
+                    $konten->foto = $fotoBaru ?: null;
                 }
                 $konten->save();
 
@@ -191,7 +215,7 @@ class KontenController extends Controller
             throw $galat;
         }
 
-        if ($fotoBaru && $fotoLama) {
+        if ($fotoLama) {
             Storage::disk('local')->delete($fotoLama);
         }
     }

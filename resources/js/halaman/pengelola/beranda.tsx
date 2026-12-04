@@ -5,7 +5,6 @@ import {
     ChevronRight,
     Image,
     Plus,
-    Settings,
     Theater,
     Video,
 } from 'lucide-react';
@@ -52,45 +51,35 @@ export default function Beranda({ ringkasan, agenda_mendatang, pembaruan_terakhi
         <TataLetakPengelola
             judul="Ringkasan"
             aksi={
-                <Link href="/pengelola/pengaturan" className="tombol-sekunder">
-                    <Settings size={15} aria-hidden="true" /> Kontak &amp; Sanggar
+                <Link href="/pengelola/wawasan/tambah" className="tombol">
+                    <Plus size={16} aria-hidden="true" /> Tulis artikel
                 </Link>
             }
         >
-            <section aria-label="Ringkasan konten dinamis">
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <section aria-labelledby="isi-situs">
+                <h2 id="isi-situs" className="mb-3 text-base font-bold">Isi situs</h2>
+                <ul className="panel-kartu panel-daftar-baris grid divide-y rounded-xl border px-4 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-5 xl:px-2">
                     {ringkasan.map((item) => {
                         const Ikon = ikonJenis[item.jenis];
 
                         return (
-                            <div key={item.jenis} className="panel-kartu flex flex-col justify-between rounded-xl border p-4 transition hover:shadow-xs">
-                                <div className="flex items-start justify-between gap-2">
-                                    <Link href={`/pengelola/${item.jenis}`} className="group min-w-0 flex-1">
-                                        <div className="flex items-center gap-2.5">
-                                            <span className="panel-ikon-wadah inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
-                                                <Ikon className="h-4 w-4" aria-hidden={true} />
-                                            </span>
-                                            <span className="truncate text-sm font-semibold group-hover:underline">{item.label}</span>
-                                        </div>
-                                        <div className="mt-4 flex items-baseline gap-2">
-                                            <span className="text-2xl font-bold tracking-tight tabular-nums">{item.terbit}</span>
-                                            <span className="panel-teks-muda text-xs font-medium">terbit</span>
-                                        </div>
-                                        <p className="panel-teks-muda mt-0.5 text-xs tabular-nums">{item.draf} draf</p>
-                                    </Link>
-                                    <Link
-                                        href={`/pengelola/${item.jenis}/tambah`}
-                                        aria-label={`Tambah ${item.label}`}
-                                        title={`Tambah ${item.label}`}
-                                        className="panel-tombol-hantu inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition"
-                                    >
-                                        <Plus className="h-4 w-4" aria-hidden="true" />
-                                    </Link>
-                                </div>
-                            </div>
+                            <li key={item.jenis} className="min-w-0">
+                                <Link href={`/pengelola/${item.jenis}`}
+                                    className="panel-baris group flex items-start gap-3 px-2 py-4 sm:px-3">
+                                    <Ikon className="panel-tautan mt-0.5 h-4 w-4 shrink-0" aria-hidden={true} />
+                                    <div className="min-w-0">
+                                        <span className="block text-sm font-semibold group-hover:underline">
+                                            {item.jenis === 'wawasan' ? 'Artikel Wawasan' : item.label}
+                                        </span>
+                                        <span className="panel-teks-muda mt-1 block text-xs tabular-nums">
+                                            {item.terbit} terbit · {item.draf} draf
+                                        </span>
+                                    </div>
+                                </Link>
+                            </li>
                         );
                     })}
-                </div>
+                </ul>
             </section>
 
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">

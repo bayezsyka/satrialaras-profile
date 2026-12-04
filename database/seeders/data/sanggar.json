@@ -50,8 +50,7 @@
                 "Kebutuhan audio dasar sesuai skala acara"
             ],
             "ajakan": "Diskusikan program ini",
-            "status": "terbit",
-            "urutan": 0
+            "status": "terbit"
         },
         {
             "jenis": "program",
@@ -75,8 +74,7 @@
                 "Kesiapan area penonton dan teknis pendukung"
             ],
             "ajakan": "Bahas pagelaran wayang kulit",
-            "status": "terbit",
-            "urutan": 1
+            "status": "terbit"
         },
         {
             "jenis": "program",
@@ -100,8 +98,7 @@
                 "Koordinasi tema kegiatan"
             ],
             "ajakan": "Bahas wayang golek cepak",
-            "status": "terbit",
-            "urutan": 2
+            "status": "terbit"
         },
         {
             "jenis": "program",
@@ -127,8 +124,7 @@
                 "Tema atau kebutuhan jamaah sejak awal"
             ],
             "ajakan": "Diskusikan Ngaji Budaya",
-            "status": "terbit",
-            "urutan": 3
+            "status": "terbit"
         },
         {
             "jenis": "program",
@@ -153,8 +149,7 @@
                 "Koordinasi jadwal pengambilan gambar"
             ],
             "ajakan": "Bahas produksi sinema",
-            "status": "terbit",
-            "urutan": 4
+            "status": "terbit"
         },
         {
             "jenis": "program",
@@ -180,8 +175,7 @@
                 "Kebutuhan dokumentasi bila ada"
             ],
             "ajakan": "Rancang program edukasi",
-            "status": "terbit",
-            "urutan": 5
+            "status": "terbit"
         },
         {
             "jenis": "program",
@@ -207,8 +201,7 @@
                 "Kebutuhan hasil akhir dan distribusi"
             ],
             "ajakan": "Bahas kolaborasi budaya",
-            "status": "terbit",
-            "urutan": 6
+            "status": "terbit"
         },
         {
             "jenis": "jadwal",
@@ -271,8 +264,7 @@
             "judul": "Wayang sebagai Tontonan dan Tuntunan",
             "kategori": "Filsafat Budaya",
             "ringkasan": "Wayang hidup ketika ia tidak hanya menghibur, tetapi juga memberi arah, bahasa nilai, dan ruang refleksi bagi masyarakat.",
-            "status": "terbit",
-            "urutan": 0
+            "status": "terbit"
         },
         {
             "jenis": "wawasan",
@@ -280,8 +272,7 @@
             "judul": "Lupit dan Slenteng: Dua Watak yang Saling Menyempurnakan",
             "kategori": "Tokoh Wayang",
             "ringkasan": "Lupit dan Slenteng menunjukkan bahwa kelembutan dan kritik bukan lawan, melainkan dua watak yang bisa saling menguatkan dalam satu perjalanan moral.",
-            "status": "terbit",
-            "urutan": 1
+            "status": "terbit"
         },
         {
             "jenis": "wawasan",
@@ -289,8 +280,7 @@
             "judul": "Laras Abu Nawas dan Warna Baru Musik Wayang Santri",
             "kategori": "Musik Pementasan",
             "ringkasan": "Eksperimen penalaan ini membuka ruang temu antara rasa musikal Jawa dan nuansa Timur Tengah agar sholawat hadir lebih menyatu di panggung.",
-            "status": "terbit",
-            "urutan": 2
+            "status": "terbit"
         },
         {
             "jenis": "wawasan",
@@ -298,8 +288,7 @@
             "judul": "Desa Bangga Budaya dan Masa Depan Kebudayaan Tegal",
             "kategori": "Kebijakan Budaya",
             "ringkasan": "Penguatan budaya desa bukan slogan seremonial, melainkan ikhtiar membangun ekosistem seni yang berpihak pada masyarakat dan seniman lokal.",
-            "status": "terbit",
-            "urutan": 3
+            "status": "terbit"
         },
         {
             "jenis": "wawasan",
@@ -307,120 +296,105 @@
             "judul": "Wayang Tokoh Viral: Cara Tradisi Membaca Zaman",
             "kategori": "Inovasi",
             "ringkasan": "Mengolah figur populer menjadi tokoh wayang adalah strategi agar tradisi tetap bercakap dengan generasi muda tanpa kehilangan martabatnya.",
-            "status": "terbit",
-            "urutan": 4
+            "status": "terbit"
         },
         {
             "jenis": "galeri",
             "judul": "Panggung Wayang Santri",
             "kategori": "Pementasan",
             "ringkasan": "Dokumentasi suasana pentas dengan kelir, gamelan, dan audiens.",
-            "status": "draf",
-            "urutan": 0
+            "status": "draf"
         },
         {
             "jenis": "galeri",
             "judul": "Lupit dan Slenteng",
             "kategori": "Tokoh Wayang",
             "ringkasan": "Tokoh utama Wayang Santri yang mewakili kelembutan dan kritik yang saling melengkapi.",
-            "status": "draf",
-            "urutan": 1
+            "status": "draf"
         },
         {
             "jenis": "galeri",
             "judul": "Ruang Sanggar Desa Bengle",
             "kategori": "Sanggar",
             "ringkasan": "Suasana rumah budaya, ruang latihan, dan pertemuan komunitas.",
-            "status": "draf",
-            "urutan": 2
+            "status": "draf"
         },
         {
             "jenis": "galeri",
             "judul": "Kunjungan Belajar Budaya",
             "kategori": "Edukasi",
             "ringkasan": "Aktivitas pengenalan wayang, diskusi, dan regenerasi budaya.",
-            "status": "draf",
-            "urutan": 3
+            "status": "draf"
         },
         {
             "jenis": "galeri",
             "judul": "Arsip Produksi The Walisongo",
             "kategori": "Dokumentasi",
             "ringkasan": "Dokumentasi kerja kolaboratif untuk produksi video dan arsip budaya.",
-            "status": "draf",
-            "urutan": 4
+            "status": "draf"
         },
         {
             "jenis": "galeri",
             "judul": "Wayang Tokoh Viral",
             "kategori": "Wayang Tokoh Viral",
             "ringkasan": "Inovasi karakter yang membaca figur populer untuk dialog dengan generasi muda.",
-            "status": "draf",
-            "urutan": 5
+            "status": "draf"
         },
         {
             "jenis": "galeri",
             "judul": "Gamelan dan Laras Abu Nawas",
             "kategori": "Pementasan",
             "ringkasan": "Detail perangkat musik yang membangun warna pentas Wayang Santri.",
-            "status": "draf",
-            "urutan": 6
+            "status": "draf"
         },
         {
             "jenis": "galeri",
             "judul": "Diskusi Desa Bangga Budaya",
             "kategori": "Dokumentasi",
             "ringkasan": "Percakapan budaya yang mempertemukan masyarakat, seniman, dan lembaga.",
-            "status": "draf",
-            "urutan": 7
+            "status": "draf"
         },
         {
             "jenis": "video",
             "judul": "Sinema Wayang Santri",
             "kategori": "Sinema",
             "ringkasan": "Cuplikan format digital yang memperluas jangkauan dakwah budaya melalui bahasa visual yang lebih ringkas.",
-            "status": "draf",
-            "urutan": 0
+            "status": "draf"
         },
         {
             "jenis": "video",
             "judul": "The Walisongo",
             "kategori": "Dokumenter",
             "ringkasan": "Jejak kolaborasi dokumenter wayang untuk Museum Aga Khan, Toronto, Kanada.",
-            "status": "draf",
-            "urutan": 1
+            "status": "draf"
         },
         {
             "jenis": "video",
             "judul": "Santri Suci",
             "kategori": "Lakon",
             "ringkasan": "Dokumentasi lakon yang menekankan dimensi tuntunan, kesucian niat, dan kedekatan sosial.",
-            "status": "draf",
-            "urutan": 2
+            "status": "draf"
         },
         {
             "jenis": "video",
             "judul": "Bedug Asmara",
             "kategori": "Lakon",
             "ringkasan": "Rekaman arsip salah satu lakon populer yang memadukan humor dan pesan moral.",
-            "status": "draf",
-            "urutan": 3
+            "status": "draf"
         },
         {
             "jenis": "video",
             "judul": "Lupit Ngaji",
             "kategori": "Lakon",
             "ringkasan": "Sajian karakter dan dakwah budaya yang ringan untuk penonton lintas generasi.",
-            "status": "draf",
-            "urutan": 4
+            "status": "draf"
         },
         {
             "jenis": "video",
             "judul": "Dokumentasi Pementasan",
             "kategori": "Arsip",
             "ringkasan": "Koleksi video pertunjukan lapangan, kerja sama komunitas, dan catatan perjalanan budaya sanggar.",
-            "status": "draf",
-            "urutan": 5
+            "status": "draf"
         }
     ]
 }

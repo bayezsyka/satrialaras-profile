@@ -14,7 +14,9 @@ Jalankan perintah tersebut dari akar proyek saat instalasi baru. Untuk mereset k
 
 ## Pengelolaan konten
 
-Masuk di `/masuk`. Dari `/pengelola`, admin dapat mengatur program sanggar, jadwal, galeri, video, wawasan, serta memperbarui alamat dan narahubung. Jadwal sebelum tanggal hari ini di zona WIB otomatis masuk arsip. Foto disimpan di penyimpanan lokal privat dan dapat diakses melalui situs setelah terbit. Video memerlukan tautan HTTPS. Wawasan tampil sebagai ringkasan dan mendapatkan halaman baca ketika isi lengkap diisi.
+Masuk di `/masuk`. Dari `/pengelola`, admin dapat mengatur program sanggar, jadwal, galeri, video, wawasan, serta memperbarui alamat dan narahubung. Jadwal sebelum tanggal hari ini di zona WIB otomatis masuk arsip. Foto disimpan di penyimpanan lokal privat dan dapat diakses melalui situs setelah terbit. Video memerlukan tautan HTTPS. Wawasan menyediakan daftar artikel dengan pencarian judul, kata kunci, dan topik. Pengelola dapat menyimpan draf atau menerbitkan artikel dengan naskah berformat, nama penulis dan foto sampul opsional. Ringkasan yang sudah terbit tetap dapat dibaca.
+
+Untuk instalasi yang sudah berjalan, terapkan skema publikasi dengan `php artisan migrate` sebelum memakai versi ini.
 
 ## Menjalankan situs
 

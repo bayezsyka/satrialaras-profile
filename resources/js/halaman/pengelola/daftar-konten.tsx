@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { Pencil, Plus, RotateCcw, Search } from 'lucide-react';
+import { ChevronRight, Plus, RotateCcw, Search } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { StatusKonten, TataLetakPengelola } from '../../komponen/pengelola';
 import { NavigasiHalaman, tanggalPanjang } from '../../komponen/publik';
@@ -13,6 +13,8 @@ type Baris = {
     tanggal: string | null;
     lokasi: string | null;
     foto: string | null;
+    penulis: string | null;
+    tanggal_terbit: string | null;
 };
 
 type Properti = { jenis: JenisKonten; judul: string; katalog: Paginasi<Baris>; cari: string; status: string };
@@ -23,171 +25,111 @@ const opsiStatus = [
     { nilai: 'draf', label: 'Draf' },
 ];
 
+const aksiTambah: Record<JenisKonten, string> = {
+    program: 'Tambah program',
+    jadwal: 'Tambah agenda',
+    galeri: 'Tambah foto',
+    video: 'Tambah video',
+    wawasan: 'Tulis artikel',
+};
+
 export default function DaftarKonten({ jenis, judul, katalog, cari, status }: Properti) {
     const alamat = `/pengelola/${jenis}`;
     const tersaring = cari !== '' || status !== '';
+    const tajuk = jenis === 'wawasan' ? 'Artikel Wawasan' : judul;
 
     function saring(acara: FormEvent<HTMLFormElement>) {
         acara.preventDefault();
         const isian = new FormData(acara.currentTarget);
         const kata = String(isian.get('cari') ?? '').trim();
-        router.get(alamat, {
-            ...(kata !== '' ? { cari: kata } : {}),
-            ...(status !== '' ? { status } : {}),
-        });
-    }
-
-    function pilihStatus(nilai: string) {
-        router.get(alamat, {
-            ...(cari !== '' ? { cari } : {}),
-            ...(nilai !== '' ? { status: nilai } : {}),
-        });
+        router.get(alamat, { ...(kata && { cari: kata }), ...(status && { status }) });
     }
 
     return (
         <TataLetakPengelola
-            judul={judul}
-            aksi={
-                <Link href={`${alamat}/tambah`} className="tombol">
-                    <Plus size={16} aria-hidden="true" /> Tambah {judul}
-                </Link>
-            }
+            judul={tajuk}
+            aksi={<Link href={`${alamat}/tambah`} className="tombol"><Plus size={16} aria-hidden="true" /> {aksiTambah[jenis]}</Link>}
         >
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+                <nav className="panel-batas flex flex-wrap items-center gap-1 border-b" aria-label="Status publikasi">
+                    {opsiStatus.map((opsi) => {
+                        const aktif = status === opsi.nilai;
+                        const parameter = new URLSearchParams();
+                        if (cari) parameter.set('cari', cari);
+                        if (opsi.nilai) parameter.set('status', opsi.nilai);
+                        const kueri = parameter.toString();
+
+                        return (
+                            <Link key={opsi.label} href={alamat + (kueri ? `?${kueri}` : '')} aria-current={aktif ? 'page' : undefined}
+                                className={`inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold ${aktif
+                                    ? 'panel-tautan border-current'
+                                    : 'panel-teks-muda border-transparent hover:underline'}`}>
+                                {opsi.label}
+                            </Link>
+                        );
+                    })}
+                </nav>
+
+                <form key={cari} onSubmit={saring} action={alamat} role="search" aria-label="Cari konten"
+                    className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
+                    <input type="hidden" name="status" value={status} />
+                    <div className="relative min-w-0 flex-1 sm:w-56">
+                        <Search className="panel-teks-muda pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" aria-hidden="true" />
+                        <input type="search" name="cari" defaultValue={cari} maxLength={100} aria-label="Cari judul"
+                            placeholder="Cari judul…" className="isian pl-9" />
+                    </div>
+                    <button type="submit" className="tombol-sekunder">Cari</button>
+                    {tersaring && (
+                        <Link href={alamat} className="tombol-sekunder" title="Hapus penyaringan" aria-label="Hapus penyaringan">
+                            <RotateCcw size={15} aria-hidden="true" />
+                        </Link>
+                    )}
+                </form>
+            </div>
+
             <div className="panel-kartu overflow-hidden rounded-xl border">
-                <div className="panel-batas flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="panel-segmen inline-flex w-fit rounded-lg border p-1" role="group" aria-label="Saring status">
-                        {opsiStatus.map((opsi) => {
-                            const aktif = status === opsi.nilai;
+                {katalog.data.length > 0 ? (
+                    <ul className="panel-daftar-baris divide-y">
+                        {katalog.data.map((item) => {
+                            const tanggal = jenis === 'wawasan' ? item.tanggal_terbit : jenis === 'jadwal' ? item.tanggal : null;
+                            const keterangan = jenis === 'jadwal'
+                                ? [tanggal && tanggalPanjang(tanggal), item.lokasi]
+                                : [item.kategori, item.penulis, tanggal && tanggalPanjang(tanggal)];
+                            const meta = keterangan.filter(Boolean).join(' · ');
 
                             return (
-                                <button
-                                    key={opsi.label}
-                                    type="button"
-                                    onClick={() => pilihStatus(opsi.nilai)}
-                                    aria-pressed={aktif}
-                                    className={`min-h-9 rounded-md px-3 text-xs font-semibold transition sm:min-h-8 ${
-                                        aktif ? 'panel-segmen-aktif shadow-xs' : 'panel-teks-muda hover:opacity-80'
-                                    }`}
-                                >
-                                    {opsi.label}
-                                </button>
+                                <li key={item.id}>
+                                    <Link href={`${alamat}/${item.id}/ubah`}
+                                        className="panel-baris group flex items-center justify-between gap-3 px-4 py-3.5 sm:gap-5 sm:px-5">
+                                        <div className="flex min-w-0 items-center gap-3">
+                                            {item.foto && (
+                                                <img src={item.foto} alt="" loading="lazy" className="hidden h-11 w-16 shrink-0 rounded-md object-cover sm:block" />
+                                            )}
+                                            <div className="min-w-0">
+                                                <p className="font-semibold group-hover:underline">{item.judul}</p>
+                                                {meta && <p className="panel-teks-muda mt-0.5 text-sm">{meta}</p>}
+                                            </div>
+                                        </div>
+                                        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+                                            <StatusKonten status={item.status} />
+                                            <ChevronRight size={16} className="panel-teks-muda hidden sm:block" aria-hidden="true" />
+                                        </div>
+                                    </Link>
+                                </li>
                             );
                         })}
-                    </div>
-
-                    <form key={cari} onSubmit={saring} action={alamat} className="flex w-full items-center gap-2 sm:w-auto">
-                        <div className="relative flex-1 sm:w-64">
-                            <Search className="panel-teks-muda pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" aria-hidden="true" />
-                            <input
-                                type="search"
-                                name="cari"
-                                defaultValue={cari}
-                                maxLength={100}
-                                aria-label="Cari judul"
-                                placeholder="Cari judul…"
-                                className="isian pl-9"
-                            />
-                        </div>
-                        <button type="submit" className="tombol-sekunder">Cari</button>
-                        {tersaring && (
-                            <Link href={alamat} className="tombol-sekunder" title="Atur ulang penyaringan" aria-label="Atur ulang penyaringan">
-                                <RotateCcw size={15} aria-hidden="true" />
-                            </Link>
-                        )}
-                    </form>
-                </div>
-
-                {katalog.data.length ? (
-                    <>
-                        <div className="hidden overflow-x-auto md:block">
-                            <table className="w-full border-collapse text-left text-sm">
-                                <thead>
-                                    <tr className="panel-tabel-kepala panel-batas border-b text-xs font-semibold">
-                                        <th className="px-5 py-3">Judul</th>
-                                        <th className="px-4 py-3">{jenis === 'jadwal' ? 'Tanggal & Lokasi' : 'Kategori'}</th>
-                                        <th className="px-4 py-3">Status</th>
-                                        <th className="px-5 py-3 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="panel-daftar-baris divide-y">
-                                    {katalog.data.map((item) => (
-                                        <tr key={item.id} className="panel-baris transition-colors">
-                                            <td className="px-5 py-3.5">
-                                                <Link href={`${alamat}/${item.id}/ubah`} className="flex items-center gap-3 font-semibold hover:underline">
-                                                    {item.foto && (
-                                                        <img
-                                                            src={item.foto}
-                                                            alt=""
-                                                            className="h-10 w-14 shrink-0 rounded-md object-cover"
-                                                        />
-                                                    )}
-                                                    <span className="line-clamp-2">{item.judul}</span>
-                                                </Link>
-                                            </td>
-                                            <td className="panel-teks-muda px-4 py-3.5">
-                                                {jenis === 'jadwal'
-                                                    ? [item.tanggal && tanggalPanjang(item.tanggal), item.lokasi].filter(Boolean).join(' · ') || '-'
-                                                    : item.kategori || 'Umum'}
-                                            </td>
-                                            <td className="px-4 py-3.5">
-                                                <StatusKonten status={item.status} />
-                                            </td>
-                                            <td className="px-5 py-3.5 text-right">
-                                                <Link href={`${alamat}/${item.id}/ubah`} className="tombol-sekunder">
-                                                    <Pencil size={14} aria-hidden="true" /> Ubah
-                                                </Link>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <ul className="panel-daftar-baris divide-y md:hidden">
-                            {katalog.data.map((item) => {
-                                const meta = jenis === 'jadwal'
-                                    ? [item.tanggal && tanggalPanjang(item.tanggal), item.lokasi].filter(Boolean).join(' · ')
-                                    : item.kategori;
-
-                                return (
-                                    <li key={item.id}>
-                                        <Link
-                                            href={`${alamat}/${item.id}/ubah`}
-                                            className="panel-baris flex items-center justify-between gap-3 px-4 py-3.5 transition-colors"
-                                        >
-                                            <div className="flex min-w-0 items-center gap-3">
-                                                {item.foto && (
-                                                    <img src={item.foto} alt="" className="h-11 w-14 shrink-0 rounded-md object-cover" />
-                                                )}
-                                                <div className="min-w-0">
-                                                    <p className="truncate font-semibold">{item.judul}</p>
-                                                    {meta && <p className="panel-teks-muda mt-0.5 truncate text-xs">{meta}</p>}
-                                                </div>
-                                            </div>
-                                            <StatusKonten status={item.status} />
-                                        </Link>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </>
+                    </ul>
                 ) : (
-                    <div className="px-5 py-12 text-center">
+                    <div className="px-5 py-10">
                         <p className="panel-teks-muda text-sm">
-                            {tersaring
-                                ? `Tidak ada ${judul.toLowerCase()} yang sesuai dengan penyaringan.`
-                                : `Belum ada data ${judul.toLowerCase()}.`}
+                            {tersaring ? 'Tidak ada hasil yang cocok.' : `Belum ada ${tajuk.toLowerCase()}.`}
                         </p>
-                        <div className="mt-4 flex justify-center gap-3">
-                            {tersaring ? (
-                                <Link href={alamat} className="tombol-sekunder">Atur ulang penyaringan</Link>
-                            ) : (
-                                <Link href={`${alamat}/tambah`} className="tombol">
-                                    <Plus size={16} aria-hidden="true" /> Tambah {judul}
-                                </Link>
-                            )}
-                        </div>
                     </div>
+                )}
+                {katalog.total > 0 && (
+                    <p className="panel-batas panel-teks-muda border-t px-4 py-3 text-sm sm:px-5">
+                        {katalog.total} {jenis === 'wawasan' ? 'artikel' : 'entri'}
+                    </p>
                 )}
             </div>
 

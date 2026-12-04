@@ -37,13 +37,13 @@ const grupNavigasi: GrupNavigasi[] = [
         ],
     },
     {
-        judul: 'Konten Dinamis',
+        judul: 'Kelola Situs',
         item: [
             { path: '/program', label: 'Program', ikon: Theater },
             { path: '/jadwal', label: 'Jadwal', ikon: Calendar },
             { path: '/galeri', label: 'Galeri', ikon: Image },
             { path: '/video', label: 'Video', ikon: Video },
-            { path: '/wawasan', label: 'Wawasan', ikon: BookOpen },
+            { path: '/wawasan', label: 'Artikel Wawasan', ikon: BookOpen },
         ],
     },
     {

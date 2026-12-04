@@ -22,7 +22,14 @@ export type InformasiSanggar = {
 export type PropertiPublik = {
     slug: string;
     sanggar: InformasiSanggar & { nama: string };
-    seo: { judul: string; deskripsi: string; kanonis: string };
+    seo: {
+        judul: string;
+        deskripsi: string;
+        kanonis: string;
+        gambar: string;
+        tipe?: 'article';
+        tanggal_terbit?: string | null;
+    };
 };
 
 export type Konten = {
@@ -44,7 +51,12 @@ export type Konten = {
     tautan: string | null;
 };
 
-export type KontenPublik = Konten & { punya_isi: boolean };
+export type KontenPublik = Konten;
+
+export type Artikel = Pick<Konten, 'slug' | 'judul' | 'kategori' | 'ringkasan' | 'foto' | 'teks_alternatif'> & {
+    penulis: string | null;
+    tanggal_terbit: string | null;
+};
 
 export type Paginasi<T> = {
     data: T[];

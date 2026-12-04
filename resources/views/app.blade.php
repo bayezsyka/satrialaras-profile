@@ -7,8 +7,6 @@
     @if (isset($seo))
         <meta property="og:site_name" content="{{ config('sanggar.nama') }}">
         <meta property="og:locale" content="id_ID">
-        <meta property="og:type" content="website">
-        <meta property="og:image" content="{{ asset('aset/sampul-sanggar.png') }}">
         <meta name="twitter:card" content="summary_large_image">
     @endif
     @inertiaHead
@@ -20,6 +18,11 @@
             <meta inertia="og-judul" property="og:title" content="{{ $seo['judul'] }}">
             <meta inertia="og-deskripsi" property="og:description" content="{{ $seo['deskripsi'] }}">
             <meta inertia="og-url" property="og:url" content="{{ $seo['kanonis'] }}">
+            <meta inertia="og-tipe" property="og:type" content="{{ $seo['tipe'] ?? 'website' }}">
+            <meta inertia="og-gambar" property="og:image" content="{{ $seo['gambar'] }}">
+            @if (! empty($seo['tanggal_terbit']))
+                <meta inertia="tanggal-terbit" property="article:published_time" content="{{ $seo['tanggal_terbit'] }}">
+            @endif
         @else
             <title inertia>Pengelola Sanggar Putra Satria Laras</title>
             <meta name="robots" content="noindex, nofollow">

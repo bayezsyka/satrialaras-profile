@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { KontenPublik, LinimasaItem, Paginasi, PropertiPublik } from '../tipe';
+import type { Artikel, KontenPublik, LinimasaItem, Paginasi, PropertiPublik } from '../tipe';
 
 const profil = [
     ['tentang', 'Tentang Sanggar'],
@@ -105,6 +105,9 @@ export function TataLetakPublik({ slug, sanggar, seo, children }: PropertiPublik
                 <meta head-key="og-judul" property="og:title" content={seo.judul} />
                 <meta head-key="og-deskripsi" property="og:description" content={seo.deskripsi} />
                 <meta head-key="og-url" property="og:url" content={seo.kanonis} />
+                <meta head-key="og-tipe" property="og:type" content={seo.tipe ?? 'website'} />
+                <meta head-key="og-gambar" property="og:image" content={seo.gambar} />
+                {seo.tanggal_terbit && <meta head-key="tanggal-terbit" property="article:published_time" content={seo.tanggal_terbit} />}
             </Head>
             <a className="lewati" href="#isi-utama">Lewati ke isi utama</a>
             <header ref={kepalaRef} className="kepala-publik sticky top-0 z-30 border-b border-[#ded3c4] bg-[#fcf9f2]/92 backdrop-blur-md">
@@ -227,7 +230,7 @@ function bagianTanggal(tanggal: string) {
 
 export function BarisAgenda({ data }: { data: KontenPublik[] }) {
     return (
-        <ul className="divide-y divide-[#ded3c4] overflow-hidden rounded-2xl border border-[#ded3c4] bg-[#fffdf8]">
+        <ul className="divide-y divide-garis border-y border-garis">
             {data.map((acara) => {
                 const tgl = acara.tanggal ? bagianTanggal(acara.tanggal) : null;
                 const tag = [acara.kategori, acara.format, acara.lakon].filter(
@@ -235,14 +238,14 @@ export function BarisAgenda({ data }: { data: KontenPublik[] }) {
                 );
 
                 return (
-                    <li key={acara.slug} className="grid grid-cols-1 gap-4 p-5 transition-colors hover:bg-[#f7f2e7] sm:grid-cols-[96px_minmax(0,1fr)] sm:items-start sm:gap-6 sm:p-6">
+                    <li key={acara.slug} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-4 py-5 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-7 sm:py-7">
                         {tgl ? (
                             <time
                                 dateTime={acara.tanggal ?? undefined}
-                                className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#ded3c4] bg-[#f1e9da] px-3.5 py-2 text-[#202924] sm:w-full sm:flex-col sm:gap-0.5 sm:py-3 sm:text-center"
+                                className="flex flex-col gap-1 sm:text-center"
                             >
-                                <span className="font-tajuk text-2xl leading-none font-semibold text-[#9b462b] sm:text-3xl">{tgl.hari}</span>
-                                <span className="text-xs font-semibold text-[#4b554d]">{tgl.bulanTahun}</span>
+                                <span className="font-tajuk text-3xl leading-none font-medium text-tembaga sm:text-4xl">{tgl.hari}</span>
+                                <span className="text-xs font-semibold text-tinta-muda">{tgl.bulanTahun}</span>
                             </time>
                         ) : (
                             <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#ded3c4] bg-[#f1e9da] text-[#9b462b]">
@@ -251,16 +254,14 @@ export function BarisAgenda({ data }: { data: KontenPublik[] }) {
                         )}
                         <div className="min-w-0">
                             <h3 className="font-tajuk text-xl leading-snug font-medium text-[#202924] sm:text-2xl">{acara.judul}</h3>
-                            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium text-[#4b554d]">
+                            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-tinta-muda">
                                 {acara.lokasi && (
                                     <span className="inline-flex items-center gap-1.5 text-sm text-[#4b554d]">
                                         <MapPin size={14} className="text-[#9b462b]" aria-hidden="true" /> {acara.lokasi}
                                     </span>
                                 )}
                                 {tag.map((nilai) => (
-                                    <span key={nilai} className="rounded-md border border-[#ded3c4] bg-[#f1e9da]/70 px-2.5 py-0.5 text-xs font-semibold text-[#202924]">
-                                        {nilai}
-                                    </span>
+                                    <span key={nilai}>{nilai}</span>
                                 ))}
                             </div>
                             {acara.ringkasan && (
@@ -274,32 +275,58 @@ export function BarisAgenda({ data }: { data: KontenPublik[] }) {
     );
 }
 
-export function DaftarWawasan({ data, tingkat: Tajuk = 'h3' }: { data: KontenPublik[]; tingkat?: 'h2' | 'h3' }) {
+export function InfoArtikel({ artikel, tampilkanKategori = true }: { artikel: Artikel; tampilkanKategori?: boolean }) {
+    if ((!tampilkanKategori || !artikel.kategori) && !artikel.penulis && !artikel.tanggal_terbit) return null;
+
     return (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {data.map((artikel) => (
-                <article
-                    key={artikel.slug}
-                    className="flex flex-col justify-between rounded-2xl border border-[#ded3c4] bg-[#fffdf8] p-6 transition hover:border-[#9b462b]/60"
-                >
-                    <div>
-                        {artikel.kategori && (
-                            <p className="text-xs font-semibold text-[#9b462b]">{artikel.kategori}</p>
-                        )}
-                        <Tajuk className="font-tajuk mt-2 text-2xl leading-snug font-medium text-[#202924]">
-                            {artikel.judul}
-                        </Tajuk>
-                        {artikel.ringkasan && (
-                            <p className="mt-3 text-sm leading-relaxed text-[#4b554d]">{artikel.ringkasan}</p>
-                        )}
-                    </div>
-                    {artikel.punya_isi && (
-                        <div className="mt-5 pt-3">
-                            <TautanAksi href={`/wawasan/${artikel.slug}`}>Baca tulisan</TautanAksi>
-                        </div>
-                    )}
-                </article>
-            ))}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-tinta-muda">
+            {tampilkanKategori && artikel.kategori && <span className="font-semibold text-tembaga">{artikel.kategori}</span>}
+            {artikel.penulis && <span>{artikel.penulis}</span>}
+            {artikel.tanggal_terbit && (
+                <time dateTime={artikel.tanggal_terbit}>{tanggalPanjang(artikel.tanggal_terbit)}</time>
+            )}
+        </div>
+    );
+}
+
+export function RingkasArtikel({ artikel, tingkat: Tajuk = 'h3', utama = false, padat = false }: {
+    artikel: Artikel;
+    tingkat?: 'h2' | 'h3';
+    utama?: boolean;
+    padat?: boolean;
+}) {
+    const href = `/wawasan/${artikel.slug}`;
+
+    return (
+        <article className={utama ? 'border-y border-garis py-6 sm:py-8' : 'flow-root border-t border-garis pt-5'}>
+            {artikel.foto && (
+                <img src={artikel.foto} alt={artikel.teks_alternatif ?? ''} loading={utama ? 'eager' : 'lazy'}
+                    className={`rounded-lg object-cover ${padat
+                        ? 'float-right mb-1 ml-4 aspect-square w-20 sm:w-24'
+                        : `mb-5 w-full ${utama ? 'aspect-[16/9]' : 'aspect-[16/10]'}`}`} />
+            )}
+            <Tajuk className={`font-tajuk leading-tight font-medium ${utama ? 'text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl'}`}>
+                <Link href={href} className="hover:text-tembaga">
+                    {artikel.judul}
+                    <ArrowUpRight size={utama ? 20 : 16} className="ml-1.5 inline text-tembaga" aria-hidden="true" />
+                </Link>
+            </Tajuk>
+            <div className="mt-2">
+                <InfoArtikel artikel={artikel} />
+            </div>
+            {artikel.ringkasan && (
+                <p className={`mt-3 max-w-prose leading-relaxed text-tinta-muda ${utama ? 'text-base sm:text-lg' : 'text-sm sm:text-base'}`}>
+                    {artikel.ringkasan}
+                </p>
+            )}
+        </article>
+    );
+}
+
+export function DaftarWawasan({ data }: { data: Artikel[] }) {
+    return (
+        <div className="grid gap-x-8 gap-y-7 md:grid-cols-3">
+            {data.map((artikel) => <RingkasArtikel key={artikel.slug} artikel={artikel} />)}
         </div>
     );
 }

@@ -12,6 +12,8 @@ use Inertia\Inertia;
 Route::get('/', [PublikController::class, 'beranda'])->name('beranda');
 Route::get('/kontak', [PublikController::class, 'kontak'])->name('kontak');
 Route::get('/media/galeri/{slug}', [PublikController::class, 'foto'])->name('galeri.foto');
+Route::get('/media/wawasan/{slug}', [PublikController::class, 'fotoWawasan'])->name('wawasan.foto');
+Route::get('/wawasan', [PublikController::class, 'daftarWawasan'])->name('wawasan.index');
 Route::get('/wawasan/{slug}', [PublikController::class, 'wawasan'])->name('wawasan.baca');
 Route::get('/sitemap.xml', [PublikController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', fn () => response(
@@ -23,7 +25,7 @@ Route::permanentRedirect('/layanan', '/program')->name('layanan.redirect');
 Route::get('/{slug}', [PublikController::class, 'profil'])
     ->whereIn('slug', ['tentang', 'ki-haryo', 'wayang-santri'])->name('publik.profil');
 Route::get('/{jenis}', [PublikController::class, 'katalog'])
-    ->whereIn('jenis', array_keys(config('sanggar.konten')))->name('publik.katalog');
+    ->whereIn('jenis', array_diff(array_keys(config('sanggar.konten')), ['wawasan']))->name('publik.katalog');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/masuk', [AuthenticatedSessionController::class, 'create'])->name('login');
