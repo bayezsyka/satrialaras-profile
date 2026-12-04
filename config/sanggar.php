@@ -7,7 +7,7 @@ return [
         'tentang' => 'Tentang Sanggar',
         'ki-haryo' => 'Ki Haryo',
         'wayang-santri' => 'Wayang Santri',
-        'layanan' => 'Layanan',
+        'program' => 'Program Sanggar',
         'jadwal' => 'Jadwal',
         'galeri' => 'Galeri',
         'video' => 'Video',
@@ -15,7 +15,7 @@ return [
         'kontak' => 'Kontak',
     ],
     'konten' => [
-        'layanan' => 'Layanan',
+        'program' => 'Program Sanggar',
         'jadwal' => 'Jadwal',
         'galeri' => 'Galeri',
         'video' => 'Video',
@@ -23,7 +23,7 @@ return [
     ],
     'deskripsi' => [
         'beranda' => 'Sanggar Putra Satria Laras adalah ruang pelestarian wayang, dakwah budaya, edukasi, dan pementasan Wayang Santri dari Tegal yang dipimpin Ki Haryo Susilo Enthus Susmono.',
-        'layanan' => 'Pementasan Wayang Santri, Wayang Kulit, Ngaji Budaya, sinema, edukasi, dan kolaborasi budaya.',
+        'program' => 'Program pementasan Wayang Santri, Wayang Kulit, Ngaji Budaya, sinema, edukasi, dan kolaborasi budaya Sanggar Putra Satria Laras.',
         'jadwal' => 'Agenda pementasan dan arsip kegiatan Sanggar Putra Satria Laras.',
         'galeri' => 'Foto pementasan, tokoh wayang, kegiatan sanggar, dan edukasi budaya.',
         'video' => 'Sinema Wayang Santri, lakon, dan dokumentasi pementasan.',

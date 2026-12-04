@@ -4,7 +4,7 @@ import { dataBeranda } from '../../data/halaman-statis';
 import { BarisAgenda, DaftarWawasan, TataLetakPublik, TautanAksi } from '../../komponen/publik';
 import type { KontenPublik, PilarItem, PropertiPublik } from '../../tipe';
 
-type Properti = PropertiPublik & { layanan: KontenPublik[]; agenda: KontenPublik[]; arsip: KontenPublik[]; wawasan: KontenPublik[] };
+type Properti = PropertiPublik & { program: KontenPublik[]; agenda: KontenPublik[]; arsip: KontenPublik[]; wawasan: KontenPublik[] };
 
 const ikonPilarMap: Record<PilarItem['ikon'], typeof Shield> = {
     budaya: Shield,
@@ -13,7 +13,7 @@ const ikonPilarMap: Record<PilarItem['ikon'], typeof Shield> = {
     edukasi: GraduationCap,
 };
 
-export default function Beranda({ layanan, agenda, arsip, wawasan, ...properti }: Properti) {
+export default function Beranda({ program, agenda, arsip, wawasan, ...properti }: Properti) {
     const { sanggar } = properti;
 
     return (
@@ -129,18 +129,18 @@ export default function Beranda({ layanan, agenda, arsip, wawasan, ...properti }
                 </div>
             </section>
 
-            {layanan.length > 0 && (
+            {program.length > 0 && (
                 <section className="bagian-pita py-14 sm:py-20">
                     <div className="wadah">
                         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-                            <h2 className="font-tajuk text-3xl font-medium text-[#fcf9f2] sm:text-4xl">Pementasan dan Edukasi</h2>
-                            <TautanAksi href="/layanan">Semua layanan</TautanAksi>
+                            <h2 className="font-tajuk text-3xl font-medium text-[#fcf9f2] sm:text-4xl">Program Sanggar</h2>
+                            <TautanAksi href="/program">Semua program</TautanAksi>
                         </div>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                            {layanan.map((item) => (
+                            {program.map((item) => (
                                 <Link
                                     key={item.slug}
-                                    href={`/layanan#${item.slug}`}
+                                    href={`/program#${item.slug}`}
                                     className="group flex flex-col justify-between rounded-2xl border border-white/15 bg-white/5 p-6 transition hover:border-[#f0c58f]/60 hover:bg-white/10"
                                 >
                                     <div>

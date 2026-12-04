@@ -1,12 +1,12 @@
 import { Link } from '@inertiajs/react';
 import {
     BookOpen,
-    Briefcase,
     Calendar,
     ChevronRight,
     Image,
     Plus,
     Settings,
+    Theater,
     Video,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
@@ -32,7 +32,7 @@ type Properti = {
 };
 
 const ikonJenis: Record<JenisKonten, ComponentType<{ className?: string; 'aria-hidden'?: boolean }>> = {
-    layanan: Briefcase,
+    program: Theater,
     jadwal: Calendar,
     galeri: Image,
     video: Video,

@@ -16,7 +16,7 @@ class PublikController extends Controller
     public function beranda(): Response
     {
         return $this->tampilkan('beranda', 'beranda', [
-            'layanan' => Konten::terbit()->where('jenis', 'layanan')->orderBy('urutan')->orderBy('id')->limit(4)
+            'program' => Konten::terbit()->where('jenis', 'program')->orderBy('urutan')->orderBy('id')->limit(4)
                 ->get()->map(fn (Konten $konten) => $konten->dataPublik()),
             'agenda' => Konten::terbit()->where('jenis', 'jadwal')->where('tanggal', '>=', today()->toDateString())
                 ->orderBy('tanggal')->orderBy('id')->limit(3)->get()->map(fn (Konten $konten) => $konten->dataPublik()),
@@ -57,9 +57,9 @@ class PublikController extends Controller
             $kueri->orderBy('urutan');
         }
 
-        $data = $kueri->orderBy('id')->paginate($jenis === 'layanan' ? 30 : 12)
+        $data = $kueri->orderBy('id')->paginate($jenis === 'program' ? 30 : 12)
             ->appends($aktif ? ['kategori' => $aktif] : [])
-            ->through(fn (Konten $konten) => $konten->dataPublik($jenis === 'layanan'));
+            ->through(fn (Konten $konten) => $konten->dataPublik($jenis === 'program'));
 
         return $this->tampilkan('katalog', $jenis, [
             'jenis' => $jenis,

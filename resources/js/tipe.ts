@@ -1,4 +1,4 @@
-export type JenisKonten = 'layanan' | 'jadwal' | 'galeri' | 'video' | 'wawasan';
+export type JenisKonten = 'program' | 'jadwal' | 'galeri' | 'video' | 'wawasan';
 
 export type InformasiSanggar = {
     semboyan: string;

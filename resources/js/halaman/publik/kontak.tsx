@@ -29,7 +29,7 @@ export default function Kontak(properti: PropertiPublik) {
                                 <dt className="text-sm font-semibold text-[#4b554d]">WhatsApp</dt>
                                 <dd>
                                     <TautanLuar
-                                        href={whatsapp(sanggar.nomor_whatsapp, `Halo ${sanggar.nama}, saya ingin bertanya tentang kerja sama atau pementasan.`)}
+                                        href={whatsapp(sanggar.nomor_whatsapp, `Halo ${sanggar.nama}, saya ingin berdiskusi mengenai program budaya atau kolaborasi bersama sanggar.`)}
                                     >
                                         {sanggar.tampilan_whatsapp}
                                     </TautanLuar>
@@ -61,7 +61,7 @@ export default function Kontak(properti: PropertiPublik) {
 
                         <div className="mt-6 pt-2">
                             <TautanLuar
-                                href={whatsapp(sanggar.nomor_whatsapp, `Halo ${sanggar.nama}, saya ingin bertanya tentang kerja sama atau pementasan.`)}
+                                href={whatsapp(sanggar.nomor_whatsapp, `Halo ${sanggar.nama}, saya ingin berdiskusi mengenai program budaya atau kolaborasi bersama sanggar.`)}
                                 tombol
                             >
                                 <MessageCircle size={17} aria-hidden="true" /> Hubungi via WhatsApp

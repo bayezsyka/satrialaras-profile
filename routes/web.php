@@ -18,6 +18,8 @@ Route::get('/robots.txt', fn () => response(
     "User-agent: *\nDisallow: /pengelola\nDisallow: /masuk\nSitemap: ".route('sitemap')."\n",
 )->header('Content-Type', 'text/plain; charset=UTF-8'))->name('robots');
 
+Route::permanentRedirect('/layanan', '/program')->name('layanan.redirect');
+
 Route::get('/{slug}', [PublikController::class, 'profil'])
     ->whereIn('slug', ['tentang', 'ki-haryo', 'wayang-santri'])->name('publik.profil');
 Route::get('/{jenis}', [PublikController::class, 'katalog'])

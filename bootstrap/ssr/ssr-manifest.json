@@ -1,0 +1,46 @@
+{
+  "resources/js/data/halaman-statis.ts": [
+    "/build/assets/halaman-statis-BhzmmSln.js"
+  ],
+  "resources/js/halaman.ts": [],
+  "resources/js/halaman/pengelola/akun.tsx": [
+    "/build/assets/akun-pYS8SUkp.js"
+  ],
+  "resources/js/halaman/pengelola/beranda.tsx": [
+    "/build/assets/beranda-DN2HvuyC.js"
+  ],
+  "resources/js/halaman/pengelola/daftar-konten.tsx": [
+    "/build/assets/daftar-konten-DQFuRH7g.js"
+  ],
+  "resources/js/halaman/pengelola/formulir-konten.tsx": [
+    "/build/assets/formulir-konten-BATWXuIx.js"
+  ],
+  "resources/js/halaman/pengelola/masuk.tsx": [
+    "/build/assets/masuk-DwN1oxRj.js"
+  ],
+  "resources/js/halaman/pengelola/pengaturan.tsx": [
+    "/build/assets/pengaturan-CcAU2s68.js"
+  ],
+  "resources/js/halaman/publik/beranda.tsx": [
+    "/build/assets/beranda-BU-ggnIG.js"
+  ],
+  "resources/js/halaman/publik/katalog.tsx": [
+    "/build/assets/katalog-BkgT-_V1.js"
+  ],
+  "resources/js/halaman/publik/kontak.tsx": [
+    "/build/assets/kontak-Dpe25JQg.js"
+  ],
+  "resources/js/halaman/publik/profil.tsx": [
+    "/build/assets/profil-zHXwSWH0.js"
+  ],
+  "resources/js/halaman/publik/wawasan.tsx": [
+    "/build/assets/wawasan-Cw9mIm3_.js"
+  ],
+  "resources/js/komponen/pengelola.tsx": [
+    "/build/assets/pengelola-BYe9jqMx.js"
+  ],
+  "resources/js/komponen/publik.tsx": [
+    "/build/assets/publik-npj8OuzA.js"
+  ],
+  "resources/js/ssr.tsx": []
+}

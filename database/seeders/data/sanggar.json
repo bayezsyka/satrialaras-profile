@@ -26,7 +26,7 @@
     },
     "konten": [
         {
-            "jenis": "layanan",
+            "jenis": "program",
             "slug": "wayang-santri",
             "judul": "Wayang Santri",
             "ringkasan": "Pementasan unggulan yang memadukan wayang, dakwah Islam, humor, dan kritik sosial.",
@@ -49,12 +49,12 @@
                 "Koordinasi durasi dan susunan acara",
                 "Kebutuhan audio dasar sesuai skala acara"
             ],
-            "ajakan": "Tanyakan layanan ini",
+            "ajakan": "Diskusikan program ini",
             "status": "terbit",
             "urutan": 0
         },
         {
-            "jenis": "layanan",
+            "jenis": "program",
             "slug": "wayang-kulit",
             "judul": "Wayang Kulit",
             "ringkasan": "Pagelaran wayang kulit untuk ruang tradisi, seremoni adat, dan agenda budaya formal.",
@@ -79,7 +79,7 @@
             "urutan": 1
         },
         {
-            "jenis": "layanan",
+            "jenis": "program",
             "slug": "wayang-golek-cepak-pasundan",
             "judul": "Wayang Golek Cepak Pasundan",
             "ringkasan": "Pertunjukan khas pesisiran dengan daya tarik visual yang kuat untuk festival dan edukasi.",
@@ -104,7 +104,7 @@
             "urutan": 2
         },
         {
-            "jenis": "layanan",
+            "jenis": "program",
             "slug": "ngaji-budaya",
             "judul": "Ngaji Budaya",
             "ringkasan": "Format dakwah budaya yang lebih intim untuk masjid, musala, pesantren, dan majelis.",
@@ -131,7 +131,7 @@
             "urutan": 3
         },
         {
-            "jenis": "layanan",
+            "jenis": "program",
             "slug": "sinema-wayang-santri",
             "judul": "Sinema Wayang Santri",
             "ringkasan": "Produksi karya digital berbasis wayang untuk kampanye budaya dan publikasi daring.",
@@ -157,7 +157,7 @@
             "urutan": 4
         },
         {
-            "jenis": "layanan",
+            "jenis": "program",
             "slug": "edukasi-kunjungan-budaya",
             "judul": "Edukasi & Kunjungan Budaya",
             "ringkasan": "Program kunjungan, pengenalan wayang, dan dialog budaya untuk sekolah, kampus, dan komunitas.",
@@ -184,7 +184,7 @@
             "urutan": 5
         },
         {
-            "jenis": "layanan",
+            "jenis": "program",
             "slug": "dokumentasi-kolaborasi-budaya",
             "judul": "Dokumentasi & Kolaborasi Budaya",
             "ringkasan": "Pendampingan dokumenter, arsip budaya, media, dan kerja sama institusi.",

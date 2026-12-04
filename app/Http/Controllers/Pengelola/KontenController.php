@@ -114,11 +114,11 @@ class KontenController extends Controller
             'ringkasan' => [$jenis === 'wawasan' && ! $draf ? 'required' : 'nullable', 'string', 'max:1600'],
             'status' => ['required', Rule::in(['draf', 'terbit'])],
             ...($jenis === 'jadwal' ? [] : ['urutan' => ['required', 'integer', 'min:0', 'max:10000']]),
-            ...($jenis === 'layanan' ? [] : ['kategori' => ['nullable', 'string', 'max:100']]),
+            ...($jenis === 'program' ? [] : ['kategori' => ['nullable', 'string', 'max:100']]),
         ];
 
         $aturan += match ($jenis) {
-            'layanan' => [
+            'program' => [
                 'isi' => [$draf ? 'nullable' : 'required', 'string', 'max:12000'],
                 'cocok_untuk' => ['nullable', 'string', 'max:4000'],
                 'keunggulan' => ['nullable', 'string', 'max:4000'],

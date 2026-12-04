@@ -223,9 +223,9 @@ export const dataWayangSantri = {
 };
 
 export const tajukKatalog: Record<JenisKonten | 'kontak', { judul: string; pengantar?: string }> = {
-    layanan: {
-        judul: 'Ragam Pementasan dan Layanan',
-        pengantar: 'Pementasan Wayang Santri, Wayang Kulit, Ngaji Budaya, sinema, edukasi, dan kolaborasi kebudayaan.',
+    program: {
+        judul: 'Program Sanggar',
+        pengantar: 'Ragam program pementasan, dakwah budaya, sinema, edukasi, dan kolaborasi kebudayaan bersama Sanggar Putra Satria Laras.',
     },
     jadwal: {
         judul: 'Agenda Pementasan',

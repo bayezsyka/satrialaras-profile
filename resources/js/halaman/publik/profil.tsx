@@ -117,12 +117,12 @@ function HalamanWayangSantri({ namaSanggar, nomorWhatsapp }: { namaSanggar: stri
         <>
             <JudulPublik judul={dataWayangSantri.judul} pengantar={dataWayangSantri.pengantar}>
                 <TautanLuar
-                    href={whatsapp(nomorWhatsapp, `Halo ${namaSanggar}, saya ingin bertanya tentang pementasan Wayang Santri untuk acara saya.`)}
+                    href={whatsapp(nomorWhatsapp, `Halo ${namaSanggar}, saya ingin berdiskusi dan berkolaborasi mengenai program pementasan Wayang Santri.`)}
                     tombol
                 >
-                    Undang Wayang Santri
+                    Diskusikan Wayang Santri
                 </TautanLuar>
-                <TautanAksi href="/layanan">Semua layanan</TautanAksi>
+                <TautanAksi href="/program">Semua program</TautanAksi>
             </JudulPublik>
 
             <div className="wadah space-y-14 py-12 sm:py-16">

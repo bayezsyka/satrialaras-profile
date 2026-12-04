@@ -57,7 +57,7 @@ function MenuPublik({ aktif, tutupSeluler }: { aktif: string; tutupSeluler?: () 
         <>
             {kelompok('Profil', profil)}
             {tautan(['wayang-santri', 'Wayang Santri'])}
-            {tautan(['layanan', 'Layanan'])}
+            {tautan(['program', 'Program'])}
             {tautan(['jadwal', 'Jadwal'])}
             {kelompok('Media', media)}
             {tautan(['kontak', 'Kontak'])}
@@ -160,7 +160,7 @@ export function TataLetakPublik({ slug, sanggar, seo, children }: PropertiPublik
                             <p className="mb-1 font-semibold text-[#f5e8d2]">Tautan</p>
                             <Link href="/tentang" className="inline-flex min-h-10 items-center text-[#e7e8dd] hover:text-[#f0c58f]">Tentang Sanggar</Link>
                             <Link href="/wayang-santri" className="inline-flex min-h-10 items-center text-[#e7e8dd] hover:text-[#f0c58f]">Wayang Santri</Link>
-                            <Link href="/layanan" className="inline-flex min-h-10 items-center text-[#e7e8dd] hover:text-[#f0c58f]">Layanan</Link>
+                            <Link href="/program" className="inline-flex min-h-10 items-center text-[#e7e8dd] hover:text-[#f0c58f]">Program</Link>
                             <Link href="/jadwal" className="inline-flex min-h-10 items-center text-[#e7e8dd] hover:text-[#f0c58f]">Jadwal</Link>
                             <Link href="/kontak" className="inline-flex min-h-10 items-center text-[#e7e8dd] hover:text-[#f0c58f]">Kontak</Link>
                         </nav>

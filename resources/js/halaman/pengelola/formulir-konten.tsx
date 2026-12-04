@@ -70,21 +70,21 @@ export default function FormulirKonten({ jenis, judul, konten, kategori }: Prope
             <form onSubmit={simpan} className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
                 <div className="panel-kartu space-y-5 rounded-xl border p-5 sm:p-6">
                     {isian('judul', 'Judul', true)}
-                    {jenis !== 'layanan' && (
+                    {jenis !== 'program' && (
                         <>
                             {isian('kategori', 'Kategori')}
                             <datalist id="kategori-konten">{kategori.map((item) => <option key={item} value={item} />)}</datalist>
                         </>
                     )}
                     {teks('ringkasan', jenis === 'galeri' ? 'Keterangan foto' : 'Ringkasan', jenis === 'wawasan' && terbit)}
-                    {jenis === 'layanan' && (
+                    {jenis === 'program' && (
                         <>
-                            {teks('isi', 'Deskripsi layanan', terbit, 5)}
+                            {teks('isi', 'Deskripsi program', terbit, 5)}
                             <div className="formulir-ganda">
                                 {teks('cocok_untuk', 'Cocok untuk (satu per baris)')}
                                 {teks('keunggulan', 'Keunggulan (satu per baris)')}
                                 {teks('kebutuhan', 'Kebutuhan umum (satu per baris)')}
-                                {isian('ajakan', 'Teks tombol WhatsApp')}
+                                {isian('ajakan', 'Teks ajakan diskusi WhatsApp')}
                             </div>
                         </>
                     )}

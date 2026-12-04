@@ -3,7 +3,6 @@ import {
     ArrowLeft,
     ArrowUpRight,
     BookOpen,
-    Briefcase,
     Calendar,
     Image,
     LayoutDashboard,
@@ -12,6 +11,7 @@ import {
     Moon,
     Settings,
     Sun,
+    Theater,
     Video,
     X,
 } from 'lucide-react';
@@ -39,7 +39,7 @@ const grupNavigasi: GrupNavigasi[] = [
     {
         judul: 'Konten Dinamis',
         item: [
-            { path: '/layanan', label: 'Layanan', ikon: Briefcase },
+            { path: '/program', label: 'Program', ikon: Theater },
             { path: '/jadwal', label: 'Jadwal', ikon: Calendar },
             { path: '/galeri', label: 'Galeri', ikon: Image },
             { path: '/video', label: 'Video', ikon: Video },

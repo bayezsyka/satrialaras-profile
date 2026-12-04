@@ -14,7 +14,7 @@ Jalankan perintah tersebut dari akar proyek saat instalasi baru. Untuk mereset k
 
 ## Pengelolaan konten
 
-Masuk di `/masuk`. Dari `/pengelola`, admin dapat mengubah halaman, mengatur layanan, jadwal, galeri, video dan wawasan, serta memperbarui alamat dan narahubung. Jadwal sebelum tanggal hari ini di zona WIB otomatis masuk arsip. Foto disimpan di penyimpanan lokal privat dan dapat diakses melalui situs setelah terbit. Video memerlukan tautan HTTPS. Wawasan tampil sebagai ringkasan dan mendapatkan halaman baca ketika isi lengkap diisi.
+Masuk di `/masuk`. Dari `/pengelola`, admin dapat mengatur program sanggar, jadwal, galeri, video, wawasan, serta memperbarui alamat dan narahubung. Jadwal sebelum tanggal hari ini di zona WIB otomatis masuk arsip. Foto disimpan di penyimpanan lokal privat dan dapat diakses melalui situs setelah terbit. Video memerlukan tautan HTTPS. Wawasan tampil sebagai ringkasan dan mendapatkan halaman baca ketika isi lengkap diisi.
 
 ## Menjalankan situs
 

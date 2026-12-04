@@ -18,7 +18,7 @@ type Properti = PropertiPublik & {
 
 const pesanKosong: Record<JenisKonten, string> = {
     jadwal: 'Belum ada agenda yang diumumkan.',
-    layanan: 'Belum ada layanan yang ditampilkan.',
+    program: 'Belum ada program sanggar yang ditampilkan.',
     galeri: 'Belum ada foto yang diterbitkan.',
     video: 'Belum ada video yang diterbitkan.',
     wawasan: 'Belum ada tulisan yang diterbitkan.',
@@ -43,7 +43,7 @@ function idYoutube(tautan: string): string | null {
     return null;
 }
 
-function Layanan({ data, nomor, nama }: { data: KontenPublik[]; nomor: string; nama: string }) {
+function Program({ data, nomor, nama }: { data: KontenPublik[]; nomor: string; nama: string }) {
     return (
         <div className="space-y-6">
             {data.map((item) => {
@@ -71,10 +71,10 @@ function Layanan({ data, nomor, nama }: { data: KontenPublik[]; nomor: string; n
                             </div>
                             <div className="shrink-0">
                                 <TautanLuar
-                                    href={whatsapp(nomor, `Halo ${nama}, saya ingin bertanya tentang layanan ${item.judul} untuk acara saya.`)}
+                                    href={whatsapp(nomor, `Halo ${nama}, saya ingin berdiskusi mengenai program ${item.judul} bersama Sanggar.`)}
                                     tombol
                                 >
-                                    {item.ajakan || 'Tanyakan layanan ini'}
+                                    {item.ajakan || 'Diskusikan program ini'}
                                 </TautanLuar>
                             </div>
                         </div>
@@ -172,8 +172,8 @@ export default function Katalog({ jenis, katalog, kategori, kategori_aktif, hari
                     </p>
                 )}
 
-                {jenis === 'layanan' && data.length > 0 && (
-                    <Layanan data={data} nomor={sanggar.nomor_whatsapp} nama={sanggar.nama} />
+                {jenis === 'program' && data.length > 0 && (
+                    <Program data={data} nomor={sanggar.nomor_whatsapp} nama={sanggar.nama} />
                 )}
 
                 {jenis === 'jadwal' && data.length > 0 && (
