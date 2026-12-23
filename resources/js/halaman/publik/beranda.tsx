@@ -140,7 +140,7 @@ export default function Beranda({ program, agenda, arsip, wawasan, ...properti }
                             {program.map((item) => (
                                 <Link
                                     key={item.slug}
-                                    href={`/program#${item.slug}`}
+                                    href={`/program/${item.slug}`}
                                     className="group flex flex-col justify-between rounded-2xl border border-white/15 bg-white/5 p-6 transition hover:border-[#f0c58f]/60 hover:bg-white/10"
                                 >
                                     <div>

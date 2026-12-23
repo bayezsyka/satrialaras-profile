@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('aset/tanda-sanggar.svg') }}" type="image/svg+xml">
     @if (isset($seo))
         <meta property="og:site_name" content="{{ config('sanggar.nama') }}">

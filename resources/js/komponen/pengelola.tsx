@@ -106,7 +106,7 @@ function SidebarPengelola({
     ciut: boolean;
     ubahCiut: () => void;
     jalur: string;
-    pengelola?: { nama: string; email?: string };
+    pengelola?: { nama: string; username?: string; email?: string | null };
     temaGelap: boolean;
     ubahTema: () => void;
 }) {
@@ -331,7 +331,7 @@ function SidebarPengelola({
                             >
                                 <span className="truncate text-xs font-semibold leading-tight">{pengelola?.nama || 'Pengelola'}</span>
                                 <span className={`truncate text-[11px] leading-tight ${akunAktif ? 'opacity-85' : 'panel-teks-muda'}`}>
-                                    {pengelola?.email || 'Pengaturan akun'}
+                                    {pengelola?.username || pengelola?.email || 'Pengaturan akun'}
                                 </span>
                             </div>
                         </Link>
@@ -391,7 +391,7 @@ function TajukHalaman({ judul, aksi }: { judul: string; aksi?: ReactNode }) {
 }
 
 export function TataLetakPengelola({ judul, children, aksi }: { judul: string; children: ReactNode; aksi?: ReactNode }) {
-    const { props, url } = usePage<{ pesan?: string; pengelola?: { nama: string; email?: string } }>();
+    const { props, url } = usePage<{ pesan?: string; pengelola?: { nama: string; username?: string; email?: string | null } }>();
     const jalur = url.split('?')[0];
     const [terbukaSeluler, aturTerbukaSeluler] = useState(false);
 
@@ -472,15 +472,31 @@ export function Kembali({ href, children }: { href: string; children: ReactNode 
     );
 }
 
-export function Kolom({ label, galat, children }: { label: string; galat?: string; children: (id: string, deskripsi?: string) => ReactNode }) {
+export function Kolom({
+    label,
+    galat,
+    petunjuk,
+    kanan,
+    children,
+}: {
+    label: string;
+    galat?: string;
+    petunjuk?: string;
+    kanan?: ReactNode;
+    children: (id: string, deskripsi?: string) => ReactNode;
+}) {
     const id = useId();
-    const deskripsi = galat ? `${id}-galat` : undefined;
+    const deskripsi = galat ? `${id}-galat` : petunjuk ? `${id}-petunjuk` : undefined;
 
     return (
         <div className="kolom-formulir">
-            <label htmlFor={id}>{label}</label>
+            <div className="flex items-center justify-between gap-2">
+                <label htmlFor={id} className="text-[13px] font-semibold tracking-[0.01em]">{label}</label>
+                {kanan}
+            </div>
             {children(id, deskripsi)}
-            {galat && <p id={deskripsi} className="pesan-galat">{galat}</p>}
+            {petunjuk && !galat && <p id={`${id}-petunjuk`} className="panel-teks-muda text-xs leading-relaxed">{petunjuk}</p>}
+            {galat && <p id={`${id}-galat`} className="pesan-galat">{galat}</p>}
         </div>
     );
 }
@@ -488,11 +504,13 @@ export function Kolom({ label, galat, children }: { label: string; galat?: strin
 type PropertiInput = Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & {
     label: string;
     galat?: string;
+    petunjuk?: string;
+    kanan?: ReactNode;
 };
 
-export function Isian({ label, galat, ...input }: PropertiInput) {
+export function Isian({ label, galat, petunjuk, kanan, ...input }: PropertiInput) {
     return (
-        <Kolom label={label} galat={galat}>
+        <Kolom label={label} galat={galat} petunjuk={petunjuk} kanan={kanan}>
             {(id, deskripsi) => (
                 <input {...input} className="isian" id={id} aria-invalid={!!galat} aria-describedby={deskripsi}
                     onWheel={input.type === 'number' ? (acara) => acara.currentTarget.blur() : undefined} />
@@ -501,16 +519,129 @@ export function Isian({ label, galat, ...input }: PropertiInput) {
     );
 }
 
-export function IsianTeks({ label, nilai, ubah, galat, baris = 4, wajib = false }: {
-    label: string; nilai: string; ubah: (nilai: string) => void; galat?: string; baris?: number; wajib?: boolean;
+export function IsianTeks({ label, nilai, ubah, galat, petunjuk, kanan, baris = 4, wajib = false, placeholder }: {
+    label: string;
+    nilai: string;
+    ubah: (nilai: string) => void;
+    galat?: string;
+    petunjuk?: string;
+    kanan?: ReactNode;
+    baris?: number;
+    wajib?: boolean;
+    placeholder?: string;
 }) {
     return (
-        <Kolom label={label} galat={galat}>
+        <Kolom label={label} galat={galat} petunjuk={petunjuk} kanan={kanan}>
             {(id, deskripsi) => (
                 <textarea className="isian" id={id} value={nilai} onChange={(acara) => ubah(acara.target.value)}
-                    rows={baris} required={wajib} aria-invalid={!!galat} aria-describedby={deskripsi} />
+                    rows={baris} required={wajib} placeholder={placeholder} aria-invalid={!!galat} aria-describedby={deskripsi} />
             )}
         </Kolom>
+    );
+}
+
+export function BidangUnggahFoto({
+    label,
+    fotoSaatIni,
+    altText = '',
+    onPilihBerkas,
+    onHapus,
+    dapatDihapus = false,
+    progress,
+    galat,
+    petunjuk = 'Format JPG, PNG, atau WebP (maksimal 5 MB).',
+}: {
+    label: string;
+    fotoSaatIni?: string | null;
+    altText?: string;
+    onPilihBerkas: (berkas: File | null) => void;
+    onHapus?: () => void;
+    dapatDihapus?: boolean;
+    progress?: number | null;
+    galat?: string;
+    petunjuk?: string;
+}) {
+    const id = useId();
+    const [seret, aturSeret] = useState(false);
+
+    return (
+        <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+                <label htmlFor={id} className="text-[13px] font-semibold tracking-[0.01em]">{label}</label>
+                {fotoSaatIni && dapatDihapus && onHapus && (
+                    <button
+                        type="button"
+                        onClick={onHapus}
+                        className="text-xs font-semibold text-[#992b21] hover:underline"
+                    >
+                        Hapus foto
+                    </button>
+                )}
+            </div>
+
+            {fotoSaatIni ? (
+                <div className="panel-kartu overflow-hidden rounded-xl border">
+                    <div className="panel-tabel-kepala flex items-center justify-center p-2">
+                        <img
+                            src={fotoSaatIni}
+                            alt={altText}
+                            className="max-h-60 w-full rounded-lg object-contain"
+                        />
+                    </div>
+                    <div className="panel-batas flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2.5">
+                        <label
+                            htmlFor={id}
+                            className="tombol-sekunder cursor-pointer"
+                        >
+                            Ganti foto
+                        </label>
+                        <span className="panel-teks-muda text-xs">{petunjuk}</span>
+                    </div>
+                </div>
+            ) : (
+                <label
+                    htmlFor={id}
+                    data-seret={seret}
+                    onDragOver={(acara) => {
+                        acara.preventDefault();
+                        aturSeret(true);
+                    }}
+                    onDragLeave={() => aturSeret(false)}
+                    onDrop={(acara) => {
+                        acara.preventDefault();
+                        aturSeret(false);
+                        const berkas = acara.dataTransfer.files?.[0] ?? null;
+                        if (berkas) onPilihBerkas(berkas);
+                    }}
+                    className="panel-dropzone flex cursor-pointer flex-col items-center justify-center px-4 py-7 text-center"
+                >
+                    <span className="panel-ikon-wadah inline-flex h-11 w-11 items-center justify-center rounded-xl">
+                        <Image className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="mt-3 text-sm font-semibold">Pilih atau seret foto ke sini</span>
+                    <span className="panel-teks-muda mt-1 text-xs">{petunjuk}</span>
+                </label>
+            )}
+
+            <input
+                id={id}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="sr-only"
+                onChange={(acara) => onPilihBerkas(acara.target.files?.[0] ?? null)}
+            />
+
+            {typeof progress === 'number' && progress > 0 && progress < 100 && (
+                <div className="space-y-1">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10">
+                        <div className="h-full bg-[#9b462b] transition-all" style={{ width: `${progress}%` }} />
+                    </div>
+                    <p className="panel-teks-muda text-xs">Mengunggah… {progress}%</p>
+                </div>
+            )}
+
+            {galat && <p className="pesan-galat">{galat}</p>}
+        </div>
     );
 }
 

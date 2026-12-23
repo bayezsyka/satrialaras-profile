@@ -121,7 +121,7 @@ class AuthTest extends TestCase
 
     public function test_migrasi_mengisi_username_untuk_pengguna_yang_sudah_ada(): void
     {
-        $this->artisan('migrate:rollback', ['--step' => 1])->assertSuccessful();
+        $this->artisan('migrate:rollback', ['--path' => 'database/migrations/2026_12_23_000000_tambah_username_pada_users.php'])->assertSuccessful();
 
         DB::table('users')->insert([
             'nama' => 'Pengelola Lama',
@@ -131,7 +131,7 @@ class AuthTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $this->artisan('migrate')->assertSuccessful();
+        $this->artisan('migrate', ['--path' => 'database/migrations/2026_12_23_000000_tambah_username_pada_users.php'])->assertSuccessful();
 
         $user = User::where('email', 'budi.santoso@example.com')->first();
         $this->assertNotNull($user);

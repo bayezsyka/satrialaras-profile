@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { Isian, Simpan, TataLetakPengelola } from '../../komponen/pengelola';
 
 export default function Akun() {
-    const { props } = usePage<{ pengelola?: { nama: string; email?: string } }>();
+    const { props } = usePage<{ pengelola?: { nama: string; username?: string; email?: string | null } }>();
     const formulir = useForm({ current_password: '', password: '', password_confirmation: '' });
 
     function simpan(acara: FormEvent) {
@@ -20,11 +20,17 @@ export default function Akun() {
                             <h2 className="text-base font-bold">Profil Pengelola</h2>
                         </div>
                         <div className="panel-kartu rounded-xl border p-5 sm:p-6">
-                            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                 <div>
                                     <dt className="panel-teks-muda text-xs font-semibold">Nama</dt>
                                     <dd className="mt-1 text-sm font-semibold">{props.pengelola.nama}</dd>
                                 </div>
+                                {props.pengelola.username && (
+                                    <div>
+                                        <dt className="panel-teks-muda text-xs font-semibold">Username</dt>
+                                        <dd className="mt-1 text-sm font-semibold">{props.pengelola.username}</dd>
+                                    </div>
+                                )}
                                 {props.pengelola.email && (
                                     <div>
                                         <dt className="panel-teks-muda text-xs font-semibold">Surel</dt>

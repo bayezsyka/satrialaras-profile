@@ -73,6 +73,22 @@ class PublikController extends Controller
         ]);
     }
 
+    public function program(string $slug): Response
+    {
+        $kueri = Konten::terbit()->where('jenis', 'program');
+        $konten = (clone $kueri)->where('slug', $slug)->firstOrFail();
+        $programLain = $kueri->whereKeyNot($konten->id)
+            ->orderBy('id')->limit(3)->get()
+            ->map(fn (Konten $item) => $item->dataPublik());
+
+        return $this->tampilkan('program', 'program', [
+            'program' => $konten->dataPublik(true),
+            'program_lain' => $programLain,
+        ], $konten->judul, $konten->ringkasan, '/program/'.$konten->slug, [
+            'gambar' => $konten->foto ? route('program.foto', ['slug' => $konten->slug]) : null,
+        ]);
+    }
+
     public function daftarWawasan(Request $request): Response
     {
         $kueri = Konten::terbit()->where('jenis', 'wawasan');
@@ -136,6 +152,25 @@ class PublikController extends Controller
         return $this->kirimFoto($request, 'wawasan', $slug);
     }
 
+    public function fotoProgram(Request $request, string $slug): StreamedResponse
+    {
+        return $this->kirimFoto($request, 'program', $slug);
+    }
+
+    public function mediaSisipan(string $berkas): StreamedResponse
+    {
+        abort_unless(preg_match('/^[A-Za-z0-9._-]+$/', $berkas) === 1, 404);
+
+        $jalur = "sisipan/{$berkas}";
+        $penyimpanan = Storage::disk('local');
+        abort_unless($penyimpanan->exists($jalur), 404);
+
+        return $penyimpanan->response($jalur, headers: [
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     private function kirimFoto(Request $request, string $jenis, string $slug): StreamedResponse
     {
         $foto = Konten::where('jenis', $jenis)->where('slug', $slug)
@@ -155,6 +190,8 @@ class PublikController extends Controller
     {
         $jalur = collect(array_keys(config('sanggar.halaman')))
             ->map(fn (string $slug) => $slug === 'beranda' ? '/' : '/'.$slug)
+            ->concat(Konten::terbit()->where('jenis', 'program')
+                ->orderBy('id')->pluck('slug')->map(fn (string $slug) => '/program/'.$slug))
             ->concat(Konten::terbit()->where('jenis', 'wawasan')
                 ->orderBy('id')->pluck('slug')->map(fn (string $slug) => '/wawasan/'.$slug));
 

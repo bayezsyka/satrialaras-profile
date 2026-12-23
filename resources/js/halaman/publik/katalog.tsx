@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Check, ExternalLink, Maximize2, Play, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, Maximize2, Play, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { tajukKatalog } from '../../data/halaman-statis';
 import {
@@ -45,57 +45,66 @@ function idYoutube(tautan: string): string | null {
 
 function Program({ data, nomor, nama }: { data: KontenPublik[]; nomor: string; nama: string }) {
     return (
-        <div className="divide-y divide-garis border-y border-garis">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {data.map((item) => {
-                const rincian = [
-                    { label: 'Cocok untuk', nilai: item.cocok_untuk },
-                    { label: 'Keunggulan', nilai: item.keunggulan },
-                    { label: 'Kebutuhan umum', nilai: item.kebutuhan },
-                ].filter(({ nilai }) => nilai?.length);
+                const sorotanList = item.blok?.find((b) => b.type === 'list' && b.is_active !== false);
+                const sorotanButir = sorotanList && sorotanList.type === 'list'
+                    ? sorotanList.payload.items.slice(0, 3)
+                    : (item.cocok_untuk?.slice(0, 3) ?? []);
 
                 return (
                     <article
                         key={item.slug}
                         id={item.slug}
-                        className="py-7 first:pt-7 sm:py-10"
+                        className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#ded3c4] bg-[#fffdf8] transition hover:border-[#9b462b]/50"
                     >
-                        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
-                            <div className="max-w-2xl">
-                                <h2 className="font-tajuk text-3xl font-medium text-[#202924] sm:text-4xl">{item.judul}</h2>
+                        <div>
+                            {item.foto && (
+                                <Link href={`/program/${item.slug}`} className="block aspect-[16/9] overflow-hidden bg-[#f1e9da]">
+                                    <img
+                                        src={item.foto}
+                                        alt={item.teks_alternatif || item.judul}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
+                                    />
+                                </Link>
+                            )}
+                            <div className="p-6 sm:p-7">
+                                <Link href={`/program/${item.slug}`} className="group block">
+                                    <h2 className="font-tajuk text-3xl font-medium text-[#202924] transition group-hover:text-[#9b462b]">
+                                        {item.judul}
+                                    </h2>
+                                </Link>
                                 {item.ringkasan && (
-                                    <p className="mt-2.5 text-base leading-relaxed font-semibold text-[#202924]">{item.ringkasan}</p>
+                                    <p className="mt-3 text-sm leading-relaxed text-[#4b554d] sm:text-base">{item.ringkasan}</p>
                                 )}
-                                {item.isi && (
-                                    <p className="mt-2.5 text-sm leading-relaxed text-[#4b554d] sm:text-base">{item.isi}</p>
+                                {sorotanButir.length > 0 && (
+                                    <div className="mt-4 flex flex-wrap gap-1.5">
+                                        {sorotanButir.map((butir, i) => (
+                                            <span key={i} className="rounded-full border border-[#ded3c4] bg-[#f1e9da]/60 px-3 py-1 text-xs font-medium text-[#202924]">
+                                                {butir}
+                                            </span>
+                                        ))}
+                                    </div>
                                 )}
-                            </div>
-                            <div className="shrink-0">
-                                <TautanLuar
-                                    href={whatsapp(nomor, `Halo ${nama}, saya ingin berdiskusi mengenai program ${item.judul} bersama Sanggar.`)}
-                                    tombol
-                                >
-                                    {item.ajakan || 'Diskusikan program ini'}
-                                </TautanLuar>
                             </div>
                         </div>
 
-                        {rincian.length > 0 && (
-                            <div className="mt-7 grid grid-cols-1 gap-6 border-t border-garis pt-5 sm:grid-cols-2 lg:grid-cols-3">
-                                {rincian.map(({ label, nilai }) => (
-                                    <div key={label}>
-                                        <h3 className="text-sm font-bold text-[#9b462b]">{label}</h3>
-                                        <ul className="mt-3 space-y-2">
-                                            {nilai?.map((x, i) => (
-                                                <li key={i} className="flex items-start gap-2 text-sm leading-snug text-[#202924]">
-                                                    <Check size={15} className="mt-0.5 shrink-0 text-[#203830]" aria-hidden="true" />
-                                                    <span>{x}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ded3c4] bg-[#fcf9f2] px-6 py-4 sm:px-7">
+                            <Link
+                                href={`/program/${item.slug}`}
+                                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#9b462b] hover:underline"
+                            >
+                                <span>Selengkapnya</span>
+                                <ArrowRight size={16} aria-hidden="true" />
+                            </Link>
+                            <TautanLuar
+                                href={whatsapp(nomor, `Halo ${nama}, saya ingin berdiskusi mengenai program ${item.judul} bersama Sanggar.`)}
+                                tombol
+                            >
+                                {item.ajakan || 'Diskusikan program'}
+                            </TautanLuar>
+                        </div>
                     </article>
                 );
             })}

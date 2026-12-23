@@ -233,7 +233,7 @@ export function BarisAgenda({ data }: { data: KontenPublik[] }) {
         <ul className="divide-y divide-garis border-y border-garis">
             {data.map((acara) => {
                 const tgl = acara.tanggal ? bagianTanggal(acara.tanggal) : null;
-                const tag = [acara.kategori, acara.format, acara.lakon].filter(
+                const tag = [acara.kategori, acara.format].filter(
                     (nilai, i, daftar) => nilai && daftar.indexOf(nilai) === i,
                 );
 

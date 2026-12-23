@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Pengelola\BerandaController;
 use App\Http\Controllers\Pengelola\KontenController;
+use App\Http\Controllers\Pengelola\MediaController;
 use App\Http\Controllers\Pengelola\PengaturanController;
 use App\Http\Controllers\PublikController;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +14,10 @@ Route::get('/', [PublikController::class, 'beranda'])->name('beranda');
 Route::get('/kontak', [PublikController::class, 'kontak'])->name('kontak');
 Route::get('/media/galeri/{slug}', [PublikController::class, 'foto'])->name('galeri.foto');
 Route::get('/media/wawasan/{slug}', [PublikController::class, 'fotoWawasan'])->name('wawasan.foto');
+Route::get('/media/program/{slug}', [PublikController::class, 'fotoProgram'])->name('program.foto');
+Route::get('/media/sisipan/{berkas}', [PublikController::class, 'mediaSisipan'])
+    ->where('berkas', '[A-Za-z0-9._-]+')->name('media.sisipan');
+Route::get('/program/{slug}', [PublikController::class, 'program'])->name('program.detail');
 Route::get('/wawasan', [PublikController::class, 'daftarWawasan'])->name('wawasan.index');
 Route::get('/wawasan/{slug}', [PublikController::class, 'wawasan'])->name('wawasan.baca');
 Route::get('/sitemap.xml', [PublikController::class, 'sitemap'])->name('sitemap');
@@ -40,6 +45,7 @@ Route::middleware(['auth', 'auth.session'])->prefix('pengelola')->name('pengelol
 
     Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.ubah');
     Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.perbarui');
+    Route::post('/media/unggah', [MediaController::class, 'store'])->name('media.unggah');
 
     Route::group([
         'prefix' => '{jenis}',

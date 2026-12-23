@@ -1,5 +1,58 @@
 export type JenisKonten = 'program' | 'jadwal' | 'galeri' | 'video' | 'wawasan';
 
+export type BlokProgramType = 'text' | 'list' | 'cards' | 'galeri' | 'stats' | 'link' | 'divider';
+
+export type BlokProgramImage = {
+    url: string;
+    path?: string;
+    alt: string;
+    caption: string;
+};
+
+export type BlokProgram =
+    | {
+        uid: string;
+        type: 'text';
+        is_active: boolean;
+        payload: { content: string; width: 'normal' | 'wide' };
+    }
+    | {
+        uid: string;
+        type: 'list';
+        is_active: boolean;
+        payload: { title: string; description: string; style: 'check' | 'bullet' | 'number'; items: string[] };
+    }
+    | {
+        uid: string;
+        type: 'cards';
+        is_active: boolean;
+        payload: { title: string; description: string; columns: 2 | 3; items: Array<{ title: string; description: string }> };
+    }
+    | {
+        uid: string;
+        type: 'galeri';
+        is_active: boolean;
+        payload: { title: string; description: string; display: 'carousel' | 'grid'; lightbox: boolean; images: BlokProgramImage[] };
+    }
+    | {
+        uid: string;
+        type: 'stats';
+        is_active: boolean;
+        payload: { title: string; items: Array<{ value: string; label: string }> };
+    }
+    | {
+        uid: string;
+        type: 'link';
+        is_active: boolean;
+        payload: { title: string; description: string; label: string; url: string; style: 'primary' | 'outline' };
+    }
+    | {
+        uid: string;
+        type: 'divider';
+        is_active: boolean;
+        payload: Record<string, never>;
+    };
+
 export type InformasiSanggar = {
     semboyan: string;
     alamat: string;
@@ -38,6 +91,7 @@ export type Konten = {
     kategori: string | null;
     ringkasan: string | null;
     isi: string | null;
+    blok?: BlokProgram[] | null;
     tanggal: string | null;
     lokasi: string | null;
     format: string | null;
@@ -56,6 +110,7 @@ export type KontenPublik = Konten;
 export type Artikel = Pick<Konten, 'slug' | 'judul' | 'kategori' | 'ringkasan' | 'foto' | 'teks_alternatif'> & {
     penulis: string | null;
     tanggal_terbit: string | null;
+    estimasi_baca?: number;
 };
 
 export type Paginasi<T> = {
