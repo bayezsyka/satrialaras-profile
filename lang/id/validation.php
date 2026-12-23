@@ -33,6 +33,7 @@ return [
     'uploaded' => 'Berkas gagal diunggah.',
     'url' => 'Masukkan tautan lengkap yang diawali https://.',
     'attributes' => [
+        'username' => 'username',
         'email' => 'surel',
         'password' => 'kata sandi',
         'current_password' => 'kata sandi saat ini',

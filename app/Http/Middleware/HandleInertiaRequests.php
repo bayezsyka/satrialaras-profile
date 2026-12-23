@@ -13,7 +13,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'pesan' => fn () => $request->session()->get('pesan'),
             'pengelola' => fn () => $request->is('pengelola', 'pengelola/*')
-                ? $request->user()?->only(['nama', 'email'])
+                ? $request->user()?->only(['nama', 'username', 'email'])
                 : null,
         ];
     }

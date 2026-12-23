@@ -4,7 +4,7 @@ import type { FormEvent } from 'react';
 import { Isian } from '../../komponen/pengelola';
 
 export default function Masuk() {
-    const formulir = useForm({ email: '', password: '', remember: false });
+    const formulir = useForm({ username: '', password: '', remember: false });
 
     function masuk(acara: FormEvent) {
         acara.preventDefault();
@@ -29,8 +29,8 @@ export default function Masuk() {
                     <h1 className="mt-6 text-2xl font-bold tracking-tight text-[#1b231e]">Masuk Pengelola</h1>
 
                     <form onSubmit={masuk} className="mt-6 space-y-4">
-                        <Isian label="Surel" type="email" name="email" autoComplete="username" required value={formulir.data.email}
-                            onChange={(acara) => formulir.setData('email', acara.target.value)} galat={formulir.errors.email} />
+                        <Isian label="Username" type="text" name="username" autoComplete="username" required value={formulir.data.username}
+                            onChange={(acara) => formulir.setData('username', acara.target.value)} galat={formulir.errors.username} />
                         <Isian label="Kata sandi" type="password" name="password" autoComplete="current-password" required value={formulir.data.password}
                             onChange={(acara) => formulir.setData('password', acara.target.value)} galat={formulir.errors.password} />
                         <label className="ingat-akun">
